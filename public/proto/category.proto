@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+option java_package = "org.alinor.proto";
+option java_outer_classname = "CategoryProto";
+option java_multiple_files = true;
+
+import "commodity.proto";
+
+/**
+  brief information of category
+ */
+message CategoryBriefInfo {
+  string categoryKey = 1;
+  string categoryName = 2;
+  string bannerURI = 3;
+};
+
+message CategoryBriefResponse {
+  repeated CategoryBriefInfo categories = 1;
+};
+
+message CategoryDetailResponse {
+  string categoryDetail = 1;
+  string detailURI = 2;
+};
+
+message CategoryCreateRequest {
+  string adminCredential = 1;
+  string categoryName = 2;
+}
+
+message CategoryCreateResponse {
+  string categoryKey = 1;
+}

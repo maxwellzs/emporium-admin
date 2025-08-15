@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+option java_package = "org.alinor.proto";
+option java_outer_classname = "PromotionProto";
+option java_multiple_files = true;
+
+import "commodity.proto";
+
+message PromotionItemsRequest {
+  string promotionKey = 1;
+  uint32 offset = 2;
+  uint32 amount = 3;
+}
+
+message PromotionBriefInfo {
+  string promotionKey = 1;
+  string promotionName = 2;
+  string bannerURI = 3;
+  uint64 dueTime = 4;
+};
+
+message PromotionBriefResponse {
+  repeated PromotionBriefInfo promotions = 1;
+};
+
+message PromotionCreateRequest {
+  string credential = 1;
+  string promotionName = 2;
+  string promotionDetail = 3;
+  uint64 dueTime = 4;
+};
+
+message PromotionCreateResponse {
+  string promotionKey = 1;
+};

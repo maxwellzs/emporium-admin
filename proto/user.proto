@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+option java_package = "org.alinor.proto";
+option java_outer_classname = "UserProto";
+option java_multiple_files = true;
+
+message UserCredential {
+  string openID = 1;
+  string userID = 3;
+};
+
+enum LoginState {
+  SUCCEEDED = 0; // the login succeeded with a valid credential string
+  FAILED = 1; // the login failed because server error
+  NOT_ACTIVATED = 2; // the WeChat api succeeded, but need to enter a userID
+}
+
+/*
+  the response of user login
+  check the status other then LoginState.SUCCEEDED
+*/
+message UserLoginResponse {
+  LoginState status = 1;
+  // note this is not UserCredential because it is encrypted
+  string credential = 2;
+  bool remember = 3;
+};
+
+message UserBindRequest {
+  string credential = 1;
+  string requestUUID = 2;
+  string nickName = 3;
+  bool remember = 4;
+};
+
+message UserAddressCreateRequest {
+  string credential = 1;
+  string address = 2;
+};
+
+message UserAddressCreateResponse {
+  string addressKey = 1;
+};
+
+message UserAddressRemoveRequest {
+  string credential = 1;
+  string addressKey = 2;
+}
+
+message UserAddressModifyRequest {
+  string credential = 1;
+  string addressKey = 2;
+  string address = 3;
+}
+
+message UserAddress {
+  string addressKey = 1;
+  string addressText = 2;
+};
+
+message UserResourceRequest {
+  string credential = 1;
+};
+
+message UserAddressResponse {
+  repeated UserAddress addresses = 1;
+};
+
+message UserNicknameResponse {
+  string nickname = 1;
+};
+
+message AdminCredential {
+  string account = 1;
+  uint32 privilege = 2;
+};
+
+message AdminLoginRequest {
+  string account = 1;
+  string password = 2;
+};
+
+message AdminLoginResponse {
+  LoginState state = 1;
+  string credential = 2;
+};
+
+message AdminResourceRemoveRequest {
+  string credential = 1;
+  string resourceKey = 2;
+};

@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+option java_package = "org.alinor.proto";
+option java_outer_classname = "CheckoutProto";
+option java_multiple_files = true;
+
+import "commodity.proto";
+
+/**
+  referencing to an entry in the shopping cart
+ */
+message ShoppingCartItemInfo {
+  string entryKey = 1;
+  string specName = 2;
+  uint32 amount = 3;
+  Decimal basePrice = 5;
+  bool hasPromotion = 4;
+  Decimal discount = 6;
+};
+
+message ShoppingCartItemResponse {
+  repeated ShoppingCartItemInfo items = 1;
+};
+
+/**
+  request to generate the shopping cart entry
+ */
+message OrderRequest {
+  string credential = 1;
+  repeated string entries = 2;
+  string addressKey = 3;
+  repeated string coupons = 4;
+};
+
+enum OrderResult {
+  SUCCESS = 0;
+  INVALID_COUPON_USAGE = 1;
+  INVALID_ENTRY = 2;
+  INVALID_ADDRESS = 3;
+  INVALID_AMOUNT = 4;
+};
+
+enum OrderFailureReason {
+  SOLD_OUT = 0;
+  INVALID_KEY = 1;
+  USER_MISMATCH = 2;
+};
+
+message FailedEntry {
+  string entryID = 1;
+  OrderFailureReason reason = 3;
+  uint32 lackAmount = 4;
+};
+
+/**
+  the result for creating an order
+  if the result is success, then the orderKey is the generated
+  and encrypted primary key
+ */
+message OrderResponse {
+  OrderResult result = 1;
+  repeated FailedEntry failureDetail = 2;
+  string couponFailureDetail = 3;
+  string orderKey = 4;
+  Decimal totalAmount = 5;
+};

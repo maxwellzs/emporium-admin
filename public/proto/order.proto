@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+option java_package = "org.alinor.proto";
+option java_outer_classname = "OrderProto";
+option java_multiple_files = true;
+
+import "commodity.proto";
+
+enum OrderState {
+  PENDING = 0;
+  COMPLETED = 1;
+  RECEIVED = 2;
+  CANCELLED = 3;
+  ANY_STATE = 4;
+}
+
+message OrderInfo {
+  string orderKey = 1;
+  string address = 2;
+  uint64 orderDate = 3;
+  OrderState state = 4;
+  Decimal totalPrice = 5;
+};
+
+message OrderInfoResponse {
+  bool more = 1;
+  repeated OrderInfo infos = 2;
+};
+
+message OrderDetailInfo {
+  string specName = 1;
+  string commodityName = 2;
+  uint32 amount = 3;
+  Decimal actualPrice = 4;
+};
+
+message OrderDetailResponse {
+  repeated OrderDetailInfo details = 1;
+};

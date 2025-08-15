@@ -1,0 +1,147 @@
+syntax = "proto3";
+
+option java_package = "org.alinor.proto";
+option java_outer_classname = "CommodityProto";
+option java_multiple_files = true;
+
+message Decimal {
+  uint32 scale = 1;
+  uint32 unscale = 2;
+}
+
+message CommodityCreateRequest {
+  string credential = 1;
+  string commodityName = 2;
+  string detail = 3;
+  string producer = 4;
+};
+
+message CommodityCreateResponse {
+  string commodityKey = 1;
+};
+
+enum ModifyOperation {
+  OP_ADD = 0;
+  OP_REMOVE = 1;
+  OP_MODIFY = 2;
+};
+
+message CommoditySpecModifyInfo {
+  string specName = 1;
+  string specKey = 2;
+  Decimal basePrice = 3;
+  Decimal cost = 4;
+  uint32 stock = 5;
+  ModifyOperation operation = 6;
+};
+
+message CommoditySpecModifyRequest {
+  string credential = 1;
+  string commodityKey = 2;
+  repeated CommoditySpecModifyInfo specs = 3;
+};
+
+message CommodityCategoryModifyInfo {
+  string categoryKey = 1;
+  ModifyOperation operation = 2;
+}
+
+message CommodityCategoryModifyRequest {
+  string credential = 1;
+  string commodityKey = 2;
+  repeated CommodityCategoryModifyInfo modifications = 3;
+}
+
+message CommodityCategoryResponse {
+  repeated string categoryKeys = 1;
+};
+
+message CommodityPromotionModifyRequest {
+  string credential = 1;
+  string specKey = 2;
+  string promotionKey = 3;
+  ModifyOperation operation = 5;
+}
+
+message CommoditySpecCreateResponse {
+  repeated string specKeys = 1;
+};
+
+/**
+  basic structures
+ */
+message CommodityBriefInfo {
+  string commodityName = 1;
+  string majorSpecName = 2;
+  Decimal basePrice = 3;
+  string briefURI = 4;
+  string detailKey = 5; // encrypted key
+  bool inStock = 6;
+  bool hasPromotion = 7; // if true, parse discount
+  Decimal discount = 8; // valid if hasPromotion
+};
+
+message CommoditySpecification {
+  string specName = 1;
+  string specKey = 2;
+  Decimal basePrice = 3;
+  uint64 inStock = 4;
+  bool hasPromotion = 5; // if this is true, query the next three field
+  Decimal discount = 6;
+  string promotionKey = 8; // use this as the key to query promotion detail
+  string promotionName = 9;
+}
+
+message CommoditySpecDigest {
+  string specName = 1;
+  string specKey = 2;
+  Decimal basePrice = 3;
+  Decimal cost = 4;
+  uint32 stock = 5;
+}
+
+message CommoditySpecDigestResponse {
+  repeated CommoditySpecDigest digests = 1;
+};
+
+/**
+  all information about a specific commodity
+*/
+message CommodityDetailResponse {
+  repeated CommoditySpecification specs = 1; // all specs
+  string detail = 2;
+  string bannerURI = 3;
+  string producer = 4;
+  uint64 createTime = 5; // when this commodity is created
+}
+
+/**
+  brief commodity information, only name, one specification, uri,
+  a low resolution image uri and key to detail information
+ */
+message CommodityBriefResponse {
+  repeated CommodityBriefInfo briefs = 1;
+};
+
+message CommodityBriefWithStateResponse {
+  bool more = 1;
+  repeated CommodityBriefInfo briefs = 2;
+};
+
+message CommodityDigestInfo {
+  string commodityName = 1;
+  string commodityKey = 2;
+  string briefURI = 3;
+  string bannerURI = 4;
+};
+
+message CommodityDigestWithStateResponse {
+  bool more = 1;
+  repeated CommodityDigestInfo digests = 2;
+};
+
+message CommodityHistoryRequest {
+  string credential = 1;
+  uint32 offset = 2;
+  uint32 amount = 3;
+};

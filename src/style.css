@@ -1,0 +1,13 @@
+:root {
+    --dark-color: #112D4E;
+    --dark-filter: invert(15%) sepia(59%) saturate(721%) hue-rotate(173deg) brightness(94%) contrast(98%);
+    --semi-dark-color: #3F72AF;
+    --semi-dark-filter: invert(43%) sepia(10%) saturate(3141%) hue-rotate(173deg) brightness(93%) contrast(85%);
+    --semi-light-color: #DBE2EF;
+    --semi-light-filter: invert(93%) sepia(6%) saturate(615%) hue-rotate(188deg) brightness(98%) contrast(91%);
+    --light-color: #F9F7F7;
+    --light-filter: invert(100%) sepia(5%) saturate(761%) hue-rotate(249deg) brightness(111%) contrast(94%);
+    --cancel-color: #E43636;
+    --cancel-filter: invert(29%) sepia(74%) saturate(4444%) hue-rotate(346deg) brightness(95%) contrast(87%);
+    overflow: hidden;
+}

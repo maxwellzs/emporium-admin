@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+option java_package = "org.alinor.proto";
+option java_outer_classname = "ShoppingCartProto";
+option java_multiple_files = true;
+
+import "commodity.proto";
+
+message ShoppingCartEntryInfo {
+  string entryKey = 1;
+  string specName = 2;
+  string commodityName = 3;
+  string briefURI = 4;
+  uint32 amount = 5;
+  uint32 inStock = 6;
+  Decimal basePrice = 7;
+  bool hasPromotion = 8;
+  Decimal discount = 9;
+}
+
+message ShoppingCartEntryResponse {
+  repeated ShoppingCartEntryInfo entries = 1;
+}
+
+message ShoppingCartModifyRequest {
+  string credential = 1;
+  string entryKey = 2;
+  int32 amount = 3;
+};
+
+message ShoppingCartAddRequest {
+  string credential = 1;
+  string specKey = 2;
+  uint32 amount = 3;
+};
+
+message ShoppingCartRemoveRequest {
+  string credential = 1;
+  repeated string entryKey = 2;
+};
