@@ -60,6 +60,7 @@ message CommodityPromotionModifyRequest {
   string credential = 1;
   string specKey = 2;
   string promotionKey = 3;
+  Decimal discount = 4;
   ModifyOperation operation = 5;
 }
 
@@ -144,4 +145,18 @@ message CommodityHistoryRequest {
   string credential = 1;
   uint32 offset = 2;
   uint32 amount = 3;
+};
+
+message CommodityDetailRecord {
+  string specKey = 1;
+  string commodityName = 2;
+  string specName = 3;
+  Decimal cost = 4;
+  Decimal basePrice = 5;
+  uint64 dueTime = 6;
+};
+
+message CommodityDetailRecordResponse {
+  bool more = 1;
+  repeated CommodityDetailRecord records = 2;
 };

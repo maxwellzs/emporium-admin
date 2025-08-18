@@ -23,13 +23,24 @@ message PromotionBriefResponse {
   repeated PromotionBriefInfo promotions = 1;
 };
 
-message PromotionCreateRequest {
+message PromotionModifyRequest {
   string credential = 1;
-  string promotionName = 2;
-  string promotionDetail = 3;
-  uint64 dueTime = 4;
+  string promotionKey = 2;
+  string promotionName = 3;
+  string promotionDetail = 4;
+  uint64 dueTime = 5;
+  ModifyOperation operation = 6;
 };
 
-message PromotionCreateResponse {
-  string promotionKey = 1;
+message PromotionSpecInfo {
+  string specKey = 1;
+  string specName = 2;
+  string commodityName = 3;
+  Decimal basePrice = 4;
+  Decimal discount = 5;
+};
+
+message PromotionSpecResponse {
+  bool more = 1;
+  repeated PromotionSpecInfo infos = 2;
 };

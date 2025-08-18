@@ -2,6 +2,7 @@
 "use strict";
 
 import $protobuf from 'protobufjs/dist/protobuf.min.js'
+
 // Common aliases
 var $Reader = $protobuf.Reader, $Writer = $protobuf.Writer, $util = $protobuf.util;
 
@@ -3695,6 +3696,7 @@ $root.CommodityPromotionModifyRequest = (function() {
      * @property {string|null} [credential] CommodityPromotionModifyRequest credential
      * @property {string|null} [specKey] CommodityPromotionModifyRequest specKey
      * @property {string|null} [promotionKey] CommodityPromotionModifyRequest promotionKey
+     * @property {IDecimal|null} [discount] CommodityPromotionModifyRequest discount
      * @property {ModifyOperation|null} [operation] CommodityPromotionModifyRequest operation
      */
 
@@ -3738,6 +3740,14 @@ $root.CommodityPromotionModifyRequest = (function() {
     CommodityPromotionModifyRequest.prototype.promotionKey = "";
 
     /**
+     * CommodityPromotionModifyRequest discount.
+     * @member {IDecimal|null|undefined} discount
+     * @memberof CommodityPromotionModifyRequest
+     * @instance
+     */
+    CommodityPromotionModifyRequest.prototype.discount = null;
+
+    /**
      * CommodityPromotionModifyRequest operation.
      * @member {ModifyOperation} operation
      * @memberof CommodityPromotionModifyRequest
@@ -3775,6 +3785,8 @@ $root.CommodityPromotionModifyRequest = (function() {
             writer.uint32(/* id 2, wireType 2 =*/18).string(message.specKey);
         if (message.promotionKey != null && Object.hasOwnProperty.call(message, "promotionKey"))
             writer.uint32(/* id 3, wireType 2 =*/26).string(message.promotionKey);
+        if (message.discount != null && Object.hasOwnProperty.call(message, "discount"))
+            $root.Decimal.encode(message.discount, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
         if (message.operation != null && Object.hasOwnProperty.call(message, "operation"))
             writer.uint32(/* id 5, wireType 0 =*/40).int32(message.operation);
         return writer;
@@ -3825,6 +3837,10 @@ $root.CommodityPromotionModifyRequest = (function() {
                     message.promotionKey = reader.string();
                     break;
                 }
+            case 4: {
+                    message.discount = $root.Decimal.decode(reader, reader.uint32());
+                    break;
+                }
             case 5: {
                     message.operation = reader.int32();
                     break;
@@ -3873,6 +3889,11 @@ $root.CommodityPromotionModifyRequest = (function() {
         if (message.promotionKey != null && message.hasOwnProperty("promotionKey"))
             if (!$util.isString(message.promotionKey))
                 return "promotionKey: string expected";
+        if (message.discount != null && message.hasOwnProperty("discount")) {
+            var error = $root.Decimal.verify(message.discount);
+            if (error)
+                return "discount." + error;
+        }
         if (message.operation != null && message.hasOwnProperty("operation"))
             switch (message.operation) {
             default:
@@ -3903,6 +3924,11 @@ $root.CommodityPromotionModifyRequest = (function() {
             message.specKey = String(object.specKey);
         if (object.promotionKey != null)
             message.promotionKey = String(object.promotionKey);
+        if (object.discount != null) {
+            if (typeof object.discount !== "object")
+                throw TypeError(".CommodityPromotionModifyRequest.discount: object expected");
+            message.discount = $root.Decimal.fromObject(object.discount);
+        }
         switch (object.operation) {
         default:
             if (typeof object.operation === "number") {
@@ -3943,6 +3969,7 @@ $root.CommodityPromotionModifyRequest = (function() {
             object.credential = "";
             object.specKey = "";
             object.promotionKey = "";
+            object.discount = null;
             object.operation = options.enums === String ? "OP_ADD" : 0;
         }
         if (message.credential != null && message.hasOwnProperty("credential"))
@@ -3951,6 +3978,8 @@ $root.CommodityPromotionModifyRequest = (function() {
             object.specKey = message.specKey;
         if (message.promotionKey != null && message.hasOwnProperty("promotionKey"))
             object.promotionKey = message.promotionKey;
+        if (message.discount != null && message.hasOwnProperty("discount"))
+            object.discount = $root.Decimal.toObject(message.discount, options);
         if (message.operation != null && message.hasOwnProperty("operation"))
             object.operation = options.enums === String ? $root.ModifyOperation[message.operation] === undefined ? message.operation : $root.ModifyOperation[message.operation] : message.operation;
         return object;
@@ -7094,6 +7123,601 @@ $root.CommodityHistoryRequest = (function() {
     };
 
     return CommodityHistoryRequest;
+})();
+
+$root.CommodityDetailRecord = (function() {
+
+    /**
+     * Properties of a CommodityDetailRecord.
+     * @exports ICommodityDetailRecord
+     * @interface ICommodityDetailRecord
+     * @property {string|null} [specKey] CommodityDetailRecord specKey
+     * @property {string|null} [commodityName] CommodityDetailRecord commodityName
+     * @property {string|null} [specName] CommodityDetailRecord specName
+     * @property {IDecimal|null} [cost] CommodityDetailRecord cost
+     * @property {IDecimal|null} [basePrice] CommodityDetailRecord basePrice
+     * @property {number|Long|null} [dueTime] CommodityDetailRecord dueTime
+     */
+
+    /**
+     * Constructs a new CommodityDetailRecord.
+     * @exports CommodityDetailRecord
+     * @classdesc Represents a CommodityDetailRecord.
+     * @implements ICommodityDetailRecord
+     * @constructor
+     * @param {ICommodityDetailRecord=} [properties] Properties to set
+     */
+    function CommodityDetailRecord(properties) {
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * CommodityDetailRecord specKey.
+     * @member {string} specKey
+     * @memberof CommodityDetailRecord
+     * @instance
+     */
+    CommodityDetailRecord.prototype.specKey = "";
+
+    /**
+     * CommodityDetailRecord commodityName.
+     * @member {string} commodityName
+     * @memberof CommodityDetailRecord
+     * @instance
+     */
+    CommodityDetailRecord.prototype.commodityName = "";
+
+    /**
+     * CommodityDetailRecord specName.
+     * @member {string} specName
+     * @memberof CommodityDetailRecord
+     * @instance
+     */
+    CommodityDetailRecord.prototype.specName = "";
+
+    /**
+     * CommodityDetailRecord cost.
+     * @member {IDecimal|null|undefined} cost
+     * @memberof CommodityDetailRecord
+     * @instance
+     */
+    CommodityDetailRecord.prototype.cost = null;
+
+    /**
+     * CommodityDetailRecord basePrice.
+     * @member {IDecimal|null|undefined} basePrice
+     * @memberof CommodityDetailRecord
+     * @instance
+     */
+    CommodityDetailRecord.prototype.basePrice = null;
+
+    /**
+     * CommodityDetailRecord dueTime.
+     * @member {number|Long} dueTime
+     * @memberof CommodityDetailRecord
+     * @instance
+     */
+    CommodityDetailRecord.prototype.dueTime = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
+
+    /**
+     * Creates a new CommodityDetailRecord instance using the specified properties.
+     * @function create
+     * @memberof CommodityDetailRecord
+     * @static
+     * @param {ICommodityDetailRecord=} [properties] Properties to set
+     * @returns {CommodityDetailRecord} CommodityDetailRecord instance
+     */
+    CommodityDetailRecord.create = function create(properties) {
+        return new CommodityDetailRecord(properties);
+    };
+
+    /**
+     * Encodes the specified CommodityDetailRecord message. Does not implicitly {@link CommodityDetailRecord.verify|verify} messages.
+     * @function encode
+     * @memberof CommodityDetailRecord
+     * @static
+     * @param {ICommodityDetailRecord} message CommodityDetailRecord message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    CommodityDetailRecord.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.specKey != null && Object.hasOwnProperty.call(message, "specKey"))
+            writer.uint32(/* id 1, wireType 2 =*/10).string(message.specKey);
+        if (message.commodityName != null && Object.hasOwnProperty.call(message, "commodityName"))
+            writer.uint32(/* id 2, wireType 2 =*/18).string(message.commodityName);
+        if (message.specName != null && Object.hasOwnProperty.call(message, "specName"))
+            writer.uint32(/* id 3, wireType 2 =*/26).string(message.specName);
+        if (message.cost != null && Object.hasOwnProperty.call(message, "cost"))
+            $root.Decimal.encode(message.cost, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+        if (message.basePrice != null && Object.hasOwnProperty.call(message, "basePrice"))
+            $root.Decimal.encode(message.basePrice, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+        if (message.dueTime != null && Object.hasOwnProperty.call(message, "dueTime"))
+            writer.uint32(/* id 6, wireType 0 =*/48).uint64(message.dueTime);
+        return writer;
+    };
+
+    /**
+     * Encodes the specified CommodityDetailRecord message, length delimited. Does not implicitly {@link CommodityDetailRecord.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof CommodityDetailRecord
+     * @static
+     * @param {ICommodityDetailRecord} message CommodityDetailRecord message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    CommodityDetailRecord.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes a CommodityDetailRecord message from the specified reader or buffer.
+     * @function decode
+     * @memberof CommodityDetailRecord
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {CommodityDetailRecord} CommodityDetailRecord
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    CommodityDetailRecord.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.CommodityDetailRecord();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.specKey = reader.string();
+                    break;
+                }
+            case 2: {
+                    message.commodityName = reader.string();
+                    break;
+                }
+            case 3: {
+                    message.specName = reader.string();
+                    break;
+                }
+            case 4: {
+                    message.cost = $root.Decimal.decode(reader, reader.uint32());
+                    break;
+                }
+            case 5: {
+                    message.basePrice = $root.Decimal.decode(reader, reader.uint32());
+                    break;
+                }
+            case 6: {
+                    message.dueTime = reader.uint64();
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes a CommodityDetailRecord message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof CommodityDetailRecord
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {CommodityDetailRecord} CommodityDetailRecord
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    CommodityDetailRecord.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies a CommodityDetailRecord message.
+     * @function verify
+     * @memberof CommodityDetailRecord
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    CommodityDetailRecord.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.specKey != null && message.hasOwnProperty("specKey"))
+            if (!$util.isString(message.specKey))
+                return "specKey: string expected";
+        if (message.commodityName != null && message.hasOwnProperty("commodityName"))
+            if (!$util.isString(message.commodityName))
+                return "commodityName: string expected";
+        if (message.specName != null && message.hasOwnProperty("specName"))
+            if (!$util.isString(message.specName))
+                return "specName: string expected";
+        if (message.cost != null && message.hasOwnProperty("cost")) {
+            var error = $root.Decimal.verify(message.cost);
+            if (error)
+                return "cost." + error;
+        }
+        if (message.basePrice != null && message.hasOwnProperty("basePrice")) {
+            var error = $root.Decimal.verify(message.basePrice);
+            if (error)
+                return "basePrice." + error;
+        }
+        if (message.dueTime != null && message.hasOwnProperty("dueTime"))
+            if (!$util.isInteger(message.dueTime) && !(message.dueTime && $util.isInteger(message.dueTime.low) && $util.isInteger(message.dueTime.high)))
+                return "dueTime: integer|Long expected";
+        return null;
+    };
+
+    /**
+     * Creates a CommodityDetailRecord message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof CommodityDetailRecord
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {CommodityDetailRecord} CommodityDetailRecord
+     */
+    CommodityDetailRecord.fromObject = function fromObject(object) {
+        if (object instanceof $root.CommodityDetailRecord)
+            return object;
+        var message = new $root.CommodityDetailRecord();
+        if (object.specKey != null)
+            message.specKey = String(object.specKey);
+        if (object.commodityName != null)
+            message.commodityName = String(object.commodityName);
+        if (object.specName != null)
+            message.specName = String(object.specName);
+        if (object.cost != null) {
+            if (typeof object.cost !== "object")
+                throw TypeError(".CommodityDetailRecord.cost: object expected");
+            message.cost = $root.Decimal.fromObject(object.cost);
+        }
+        if (object.basePrice != null) {
+            if (typeof object.basePrice !== "object")
+                throw TypeError(".CommodityDetailRecord.basePrice: object expected");
+            message.basePrice = $root.Decimal.fromObject(object.basePrice);
+        }
+        if (object.dueTime != null)
+            if ($util.Long)
+                (message.dueTime = $util.Long.fromValue(object.dueTime)).unsigned = true;
+            else if (typeof object.dueTime === "string")
+                message.dueTime = parseInt(object.dueTime, 10);
+            else if (typeof object.dueTime === "number")
+                message.dueTime = object.dueTime;
+            else if (typeof object.dueTime === "object")
+                message.dueTime = new $util.LongBits(object.dueTime.low >>> 0, object.dueTime.high >>> 0).toNumber(true);
+        return message;
+    };
+
+    /**
+     * Creates a plain object from a CommodityDetailRecord message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof CommodityDetailRecord
+     * @static
+     * @param {CommodityDetailRecord} message CommodityDetailRecord
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    CommodityDetailRecord.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.defaults) {
+            object.specKey = "";
+            object.commodityName = "";
+            object.specName = "";
+            object.cost = null;
+            object.basePrice = null;
+            if ($util.Long) {
+                var long = new $util.Long(0, 0, true);
+                object.dueTime = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+            } else
+                object.dueTime = options.longs === String ? "0" : 0;
+        }
+        if (message.specKey != null && message.hasOwnProperty("specKey"))
+            object.specKey = message.specKey;
+        if (message.commodityName != null && message.hasOwnProperty("commodityName"))
+            object.commodityName = message.commodityName;
+        if (message.specName != null && message.hasOwnProperty("specName"))
+            object.specName = message.specName;
+        if (message.cost != null && message.hasOwnProperty("cost"))
+            object.cost = $root.Decimal.toObject(message.cost, options);
+        if (message.basePrice != null && message.hasOwnProperty("basePrice"))
+            object.basePrice = $root.Decimal.toObject(message.basePrice, options);
+        if (message.dueTime != null && message.hasOwnProperty("dueTime"))
+            if (typeof message.dueTime === "number")
+                object.dueTime = options.longs === String ? String(message.dueTime) : message.dueTime;
+            else
+                object.dueTime = options.longs === String ? $util.Long.prototype.toString.call(message.dueTime) : options.longs === Number ? new $util.LongBits(message.dueTime.low >>> 0, message.dueTime.high >>> 0).toNumber(true) : message.dueTime;
+        return object;
+    };
+
+    /**
+     * Converts this CommodityDetailRecord to JSON.
+     * @function toJSON
+     * @memberof CommodityDetailRecord
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    CommodityDetailRecord.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for CommodityDetailRecord
+     * @function getTypeUrl
+     * @memberof CommodityDetailRecord
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    CommodityDetailRecord.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/CommodityDetailRecord";
+    };
+
+    return CommodityDetailRecord;
+})();
+
+$root.CommodityDetailRecordResponse = (function() {
+
+    /**
+     * Properties of a CommodityDetailRecordResponse.
+     * @exports ICommodityDetailRecordResponse
+     * @interface ICommodityDetailRecordResponse
+     * @property {boolean|null} [more] CommodityDetailRecordResponse more
+     * @property {Array.<ICommodityDetailRecord>|null} [records] CommodityDetailRecordResponse records
+     */
+
+    /**
+     * Constructs a new CommodityDetailRecordResponse.
+     * @exports CommodityDetailRecordResponse
+     * @classdesc Represents a CommodityDetailRecordResponse.
+     * @implements ICommodityDetailRecordResponse
+     * @constructor
+     * @param {ICommodityDetailRecordResponse=} [properties] Properties to set
+     */
+    function CommodityDetailRecordResponse(properties) {
+        this.records = [];
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * CommodityDetailRecordResponse more.
+     * @member {boolean} more
+     * @memberof CommodityDetailRecordResponse
+     * @instance
+     */
+    CommodityDetailRecordResponse.prototype.more = false;
+
+    /**
+     * CommodityDetailRecordResponse records.
+     * @member {Array.<ICommodityDetailRecord>} records
+     * @memberof CommodityDetailRecordResponse
+     * @instance
+     */
+    CommodityDetailRecordResponse.prototype.records = $util.emptyArray;
+
+    /**
+     * Creates a new CommodityDetailRecordResponse instance using the specified properties.
+     * @function create
+     * @memberof CommodityDetailRecordResponse
+     * @static
+     * @param {ICommodityDetailRecordResponse=} [properties] Properties to set
+     * @returns {CommodityDetailRecordResponse} CommodityDetailRecordResponse instance
+     */
+    CommodityDetailRecordResponse.create = function create(properties) {
+        return new CommodityDetailRecordResponse(properties);
+    };
+
+    /**
+     * Encodes the specified CommodityDetailRecordResponse message. Does not implicitly {@link CommodityDetailRecordResponse.verify|verify} messages.
+     * @function encode
+     * @memberof CommodityDetailRecordResponse
+     * @static
+     * @param {ICommodityDetailRecordResponse} message CommodityDetailRecordResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    CommodityDetailRecordResponse.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.more != null && Object.hasOwnProperty.call(message, "more"))
+            writer.uint32(/* id 1, wireType 0 =*/8).bool(message.more);
+        if (message.records != null && message.records.length)
+            for (var i = 0; i < message.records.length; ++i)
+                $root.CommodityDetailRecord.encode(message.records[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+        return writer;
+    };
+
+    /**
+     * Encodes the specified CommodityDetailRecordResponse message, length delimited. Does not implicitly {@link CommodityDetailRecordResponse.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof CommodityDetailRecordResponse
+     * @static
+     * @param {ICommodityDetailRecordResponse} message CommodityDetailRecordResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    CommodityDetailRecordResponse.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes a CommodityDetailRecordResponse message from the specified reader or buffer.
+     * @function decode
+     * @memberof CommodityDetailRecordResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {CommodityDetailRecordResponse} CommodityDetailRecordResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    CommodityDetailRecordResponse.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.CommodityDetailRecordResponse();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.more = reader.bool();
+                    break;
+                }
+            case 2: {
+                    if (!(message.records && message.records.length))
+                        message.records = [];
+                    message.records.push($root.CommodityDetailRecord.decode(reader, reader.uint32()));
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes a CommodityDetailRecordResponse message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof CommodityDetailRecordResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {CommodityDetailRecordResponse} CommodityDetailRecordResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    CommodityDetailRecordResponse.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies a CommodityDetailRecordResponse message.
+     * @function verify
+     * @memberof CommodityDetailRecordResponse
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    CommodityDetailRecordResponse.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.more != null && message.hasOwnProperty("more"))
+            if (typeof message.more !== "boolean")
+                return "more: boolean expected";
+        if (message.records != null && message.hasOwnProperty("records")) {
+            if (!Array.isArray(message.records))
+                return "records: array expected";
+            for (var i = 0; i < message.records.length; ++i) {
+                var error = $root.CommodityDetailRecord.verify(message.records[i]);
+                if (error)
+                    return "records." + error;
+            }
+        }
+        return null;
+    };
+
+    /**
+     * Creates a CommodityDetailRecordResponse message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof CommodityDetailRecordResponse
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {CommodityDetailRecordResponse} CommodityDetailRecordResponse
+     */
+    CommodityDetailRecordResponse.fromObject = function fromObject(object) {
+        if (object instanceof $root.CommodityDetailRecordResponse)
+            return object;
+        var message = new $root.CommodityDetailRecordResponse();
+        if (object.more != null)
+            message.more = Boolean(object.more);
+        if (object.records) {
+            if (!Array.isArray(object.records))
+                throw TypeError(".CommodityDetailRecordResponse.records: array expected");
+            message.records = [];
+            for (var i = 0; i < object.records.length; ++i) {
+                if (typeof object.records[i] !== "object")
+                    throw TypeError(".CommodityDetailRecordResponse.records: object expected");
+                message.records[i] = $root.CommodityDetailRecord.fromObject(object.records[i]);
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Creates a plain object from a CommodityDetailRecordResponse message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof CommodityDetailRecordResponse
+     * @static
+     * @param {CommodityDetailRecordResponse} message CommodityDetailRecordResponse
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    CommodityDetailRecordResponse.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.arrays || options.defaults)
+            object.records = [];
+        if (options.defaults)
+            object.more = false;
+        if (message.more != null && message.hasOwnProperty("more"))
+            object.more = message.more;
+        if (message.records && message.records.length) {
+            object.records = [];
+            for (var j = 0; j < message.records.length; ++j)
+                object.records[j] = $root.CommodityDetailRecord.toObject(message.records[j], options);
+        }
+        return object;
+    };
+
+    /**
+     * Converts this CommodityDetailRecordResponse to JSON.
+     * @function toJSON
+     * @memberof CommodityDetailRecordResponse
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    CommodityDetailRecordResponse.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for CommodityDetailRecordResponse
+     * @function getTypeUrl
+     * @memberof CommodityDetailRecordResponse
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    CommodityDetailRecordResponse.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/CommodityDetailRecordResponse";
+    };
+
+    return CommodityDetailRecordResponse;
 })();
 
 $root.ShoppingCartItemInfo = (function() {
@@ -10529,27 +11153,29 @@ $root.PromotionBriefResponse = (function() {
     return PromotionBriefResponse;
 })();
 
-$root.PromotionCreateRequest = (function() {
+$root.PromotionModifyRequest = (function() {
 
     /**
-     * Properties of a PromotionCreateRequest.
-     * @exports IPromotionCreateRequest
-     * @interface IPromotionCreateRequest
-     * @property {string|null} [credential] PromotionCreateRequest credential
-     * @property {string|null} [promotionName] PromotionCreateRequest promotionName
-     * @property {string|null} [promotionDetail] PromotionCreateRequest promotionDetail
-     * @property {number|Long|null} [dueTime] PromotionCreateRequest dueTime
+     * Properties of a PromotionModifyRequest.
+     * @exports IPromotionModifyRequest
+     * @interface IPromotionModifyRequest
+     * @property {string|null} [credential] PromotionModifyRequest credential
+     * @property {string|null} [promotionKey] PromotionModifyRequest promotionKey
+     * @property {string|null} [promotionName] PromotionModifyRequest promotionName
+     * @property {string|null} [promotionDetail] PromotionModifyRequest promotionDetail
+     * @property {number|Long|null} [dueTime] PromotionModifyRequest dueTime
+     * @property {ModifyOperation|null} [operation] PromotionModifyRequest operation
      */
 
     /**
-     * Constructs a new PromotionCreateRequest.
-     * @exports PromotionCreateRequest
-     * @classdesc Represents a PromotionCreateRequest.
-     * @implements IPromotionCreateRequest
+     * Constructs a new PromotionModifyRequest.
+     * @exports PromotionModifyRequest
+     * @classdesc Represents a PromotionModifyRequest.
+     * @implements IPromotionModifyRequest
      * @constructor
-     * @param {IPromotionCreateRequest=} [properties] Properties to set
+     * @param {IPromotionModifyRequest=} [properties] Properties to set
      */
-    function PromotionCreateRequest(properties) {
+    function PromotionModifyRequest(properties) {
         if (properties)
             for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                 if (properties[keys[i]] != null)
@@ -10557,100 +11183,120 @@ $root.PromotionCreateRequest = (function() {
     }
 
     /**
-     * PromotionCreateRequest credential.
+     * PromotionModifyRequest credential.
      * @member {string} credential
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @instance
      */
-    PromotionCreateRequest.prototype.credential = "";
+    PromotionModifyRequest.prototype.credential = "";
 
     /**
-     * PromotionCreateRequest promotionName.
+     * PromotionModifyRequest promotionKey.
+     * @member {string} promotionKey
+     * @memberof PromotionModifyRequest
+     * @instance
+     */
+    PromotionModifyRequest.prototype.promotionKey = "";
+
+    /**
+     * PromotionModifyRequest promotionName.
      * @member {string} promotionName
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @instance
      */
-    PromotionCreateRequest.prototype.promotionName = "";
+    PromotionModifyRequest.prototype.promotionName = "";
 
     /**
-     * PromotionCreateRequest promotionDetail.
+     * PromotionModifyRequest promotionDetail.
      * @member {string} promotionDetail
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @instance
      */
-    PromotionCreateRequest.prototype.promotionDetail = "";
+    PromotionModifyRequest.prototype.promotionDetail = "";
 
     /**
-     * PromotionCreateRequest dueTime.
+     * PromotionModifyRequest dueTime.
      * @member {number|Long} dueTime
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @instance
      */
-    PromotionCreateRequest.prototype.dueTime = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
+    PromotionModifyRequest.prototype.dueTime = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
 
     /**
-     * Creates a new PromotionCreateRequest instance using the specified properties.
-     * @function create
-     * @memberof PromotionCreateRequest
-     * @static
-     * @param {IPromotionCreateRequest=} [properties] Properties to set
-     * @returns {PromotionCreateRequest} PromotionCreateRequest instance
+     * PromotionModifyRequest operation.
+     * @member {ModifyOperation} operation
+     * @memberof PromotionModifyRequest
+     * @instance
      */
-    PromotionCreateRequest.create = function create(properties) {
-        return new PromotionCreateRequest(properties);
+    PromotionModifyRequest.prototype.operation = 0;
+
+    /**
+     * Creates a new PromotionModifyRequest instance using the specified properties.
+     * @function create
+     * @memberof PromotionModifyRequest
+     * @static
+     * @param {IPromotionModifyRequest=} [properties] Properties to set
+     * @returns {PromotionModifyRequest} PromotionModifyRequest instance
+     */
+    PromotionModifyRequest.create = function create(properties) {
+        return new PromotionModifyRequest(properties);
     };
 
     /**
-     * Encodes the specified PromotionCreateRequest message. Does not implicitly {@link PromotionCreateRequest.verify|verify} messages.
+     * Encodes the specified PromotionModifyRequest message. Does not implicitly {@link PromotionModifyRequest.verify|verify} messages.
      * @function encode
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @static
-     * @param {IPromotionCreateRequest} message PromotionCreateRequest message or plain object to encode
+     * @param {IPromotionModifyRequest} message PromotionModifyRequest message or plain object to encode
      * @param {$protobuf.Writer} [writer] Writer to encode to
      * @returns {$protobuf.Writer} Writer
      */
-    PromotionCreateRequest.encode = function encode(message, writer) {
+    PromotionModifyRequest.encode = function encode(message, writer) {
         if (!writer)
             writer = $Writer.create();
         if (message.credential != null && Object.hasOwnProperty.call(message, "credential"))
             writer.uint32(/* id 1, wireType 2 =*/10).string(message.credential);
+        if (message.promotionKey != null && Object.hasOwnProperty.call(message, "promotionKey"))
+            writer.uint32(/* id 2, wireType 2 =*/18).string(message.promotionKey);
         if (message.promotionName != null && Object.hasOwnProperty.call(message, "promotionName"))
-            writer.uint32(/* id 2, wireType 2 =*/18).string(message.promotionName);
+            writer.uint32(/* id 3, wireType 2 =*/26).string(message.promotionName);
         if (message.promotionDetail != null && Object.hasOwnProperty.call(message, "promotionDetail"))
-            writer.uint32(/* id 3, wireType 2 =*/26).string(message.promotionDetail);
+            writer.uint32(/* id 4, wireType 2 =*/34).string(message.promotionDetail);
         if (message.dueTime != null && Object.hasOwnProperty.call(message, "dueTime"))
-            writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.dueTime);
+            writer.uint32(/* id 5, wireType 0 =*/40).uint64(message.dueTime);
+        if (message.operation != null && Object.hasOwnProperty.call(message, "operation"))
+            writer.uint32(/* id 6, wireType 0 =*/48).int32(message.operation);
         return writer;
     };
 
     /**
-     * Encodes the specified PromotionCreateRequest message, length delimited. Does not implicitly {@link PromotionCreateRequest.verify|verify} messages.
+     * Encodes the specified PromotionModifyRequest message, length delimited. Does not implicitly {@link PromotionModifyRequest.verify|verify} messages.
      * @function encodeDelimited
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @static
-     * @param {IPromotionCreateRequest} message PromotionCreateRequest message or plain object to encode
+     * @param {IPromotionModifyRequest} message PromotionModifyRequest message or plain object to encode
      * @param {$protobuf.Writer} [writer] Writer to encode to
      * @returns {$protobuf.Writer} Writer
      */
-    PromotionCreateRequest.encodeDelimited = function encodeDelimited(message, writer) {
+    PromotionModifyRequest.encodeDelimited = function encodeDelimited(message, writer) {
         return this.encode(message, writer).ldelim();
     };
 
     /**
-     * Decodes a PromotionCreateRequest message from the specified reader or buffer.
+     * Decodes a PromotionModifyRequest message from the specified reader or buffer.
      * @function decode
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @static
      * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
      * @param {number} [length] Message length if known beforehand
-     * @returns {PromotionCreateRequest} PromotionCreateRequest
+     * @returns {PromotionModifyRequest} PromotionModifyRequest
      * @throws {Error} If the payload is not a reader or valid buffer
      * @throws {$protobuf.util.ProtocolError} If required fields are missing
      */
-    PromotionCreateRequest.decode = function decode(reader, length, error) {
+    PromotionModifyRequest.decode = function decode(reader, length, error) {
         if (!(reader instanceof $Reader))
             reader = $Reader.create(reader);
-        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.PromotionCreateRequest();
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.PromotionModifyRequest();
         while (reader.pos < end) {
             var tag = reader.uint32();
             if (tag === error)
@@ -10661,15 +11307,23 @@ $root.PromotionCreateRequest = (function() {
                     break;
                 }
             case 2: {
-                    message.promotionName = reader.string();
+                    message.promotionKey = reader.string();
                     break;
                 }
             case 3: {
-                    message.promotionDetail = reader.string();
+                    message.promotionName = reader.string();
                     break;
                 }
             case 4: {
+                    message.promotionDetail = reader.string();
+                    break;
+                }
+            case 5: {
                     message.dueTime = reader.uint64();
+                    break;
+                }
+            case 6: {
+                    message.operation = reader.int32();
                     break;
                 }
             default:
@@ -10681,35 +11335,38 @@ $root.PromotionCreateRequest = (function() {
     };
 
     /**
-     * Decodes a PromotionCreateRequest message from the specified reader or buffer, length delimited.
+     * Decodes a PromotionModifyRequest message from the specified reader or buffer, length delimited.
      * @function decodeDelimited
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @static
      * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-     * @returns {PromotionCreateRequest} PromotionCreateRequest
+     * @returns {PromotionModifyRequest} PromotionModifyRequest
      * @throws {Error} If the payload is not a reader or valid buffer
      * @throws {$protobuf.util.ProtocolError} If required fields are missing
      */
-    PromotionCreateRequest.decodeDelimited = function decodeDelimited(reader) {
+    PromotionModifyRequest.decodeDelimited = function decodeDelimited(reader) {
         if (!(reader instanceof $Reader))
             reader = new $Reader(reader);
         return this.decode(reader, reader.uint32());
     };
 
     /**
-     * Verifies a PromotionCreateRequest message.
+     * Verifies a PromotionModifyRequest message.
      * @function verify
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @static
      * @param {Object.<string,*>} message Plain object to verify
      * @returns {string|null} `null` if valid, otherwise the reason why it is not
      */
-    PromotionCreateRequest.verify = function verify(message) {
+    PromotionModifyRequest.verify = function verify(message) {
         if (typeof message !== "object" || message === null)
             return "object expected";
         if (message.credential != null && message.hasOwnProperty("credential"))
             if (!$util.isString(message.credential))
                 return "credential: string expected";
+        if (message.promotionKey != null && message.hasOwnProperty("promotionKey"))
+            if (!$util.isString(message.promotionKey))
+                return "promotionKey: string expected";
         if (message.promotionName != null && message.hasOwnProperty("promotionName"))
             if (!$util.isString(message.promotionName))
                 return "promotionName: string expected";
@@ -10719,23 +11376,34 @@ $root.PromotionCreateRequest = (function() {
         if (message.dueTime != null && message.hasOwnProperty("dueTime"))
             if (!$util.isInteger(message.dueTime) && !(message.dueTime && $util.isInteger(message.dueTime.low) && $util.isInteger(message.dueTime.high)))
                 return "dueTime: integer|Long expected";
+        if (message.operation != null && message.hasOwnProperty("operation"))
+            switch (message.operation) {
+            default:
+                return "operation: enum value expected";
+            case 0:
+            case 1:
+            case 2:
+                break;
+            }
         return null;
     };
 
     /**
-     * Creates a PromotionCreateRequest message from a plain object. Also converts values to their respective internal types.
+     * Creates a PromotionModifyRequest message from a plain object. Also converts values to their respective internal types.
      * @function fromObject
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @static
      * @param {Object.<string,*>} object Plain object
-     * @returns {PromotionCreateRequest} PromotionCreateRequest
+     * @returns {PromotionModifyRequest} PromotionModifyRequest
      */
-    PromotionCreateRequest.fromObject = function fromObject(object) {
-        if (object instanceof $root.PromotionCreateRequest)
+    PromotionModifyRequest.fromObject = function fromObject(object) {
+        if (object instanceof $root.PromotionModifyRequest)
             return object;
-        var message = new $root.PromotionCreateRequest();
+        var message = new $root.PromotionModifyRequest();
         if (object.credential != null)
             message.credential = String(object.credential);
+        if (object.promotionKey != null)
+            message.promotionKey = String(object.promotionKey);
         if (object.promotionName != null)
             message.promotionName = String(object.promotionName);
         if (object.promotionDetail != null)
@@ -10749,24 +11417,45 @@ $root.PromotionCreateRequest = (function() {
                 message.dueTime = object.dueTime;
             else if (typeof object.dueTime === "object")
                 message.dueTime = new $util.LongBits(object.dueTime.low >>> 0, object.dueTime.high >>> 0).toNumber(true);
+        switch (object.operation) {
+        default:
+            if (typeof object.operation === "number") {
+                message.operation = object.operation;
+                break;
+            }
+            break;
+        case "OP_ADD":
+        case 0:
+            message.operation = 0;
+            break;
+        case "OP_REMOVE":
+        case 1:
+            message.operation = 1;
+            break;
+        case "OP_MODIFY":
+        case 2:
+            message.operation = 2;
+            break;
+        }
         return message;
     };
 
     /**
-     * Creates a plain object from a PromotionCreateRequest message. Also converts values to other types if specified.
+     * Creates a plain object from a PromotionModifyRequest message. Also converts values to other types if specified.
      * @function toObject
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @static
-     * @param {PromotionCreateRequest} message PromotionCreateRequest
+     * @param {PromotionModifyRequest} message PromotionModifyRequest
      * @param {$protobuf.IConversionOptions} [options] Conversion options
      * @returns {Object.<string,*>} Plain object
      */
-    PromotionCreateRequest.toObject = function toObject(message, options) {
+    PromotionModifyRequest.toObject = function toObject(message, options) {
         if (!options)
             options = {};
         var object = {};
         if (options.defaults) {
             object.credential = "";
+            object.promotionKey = "";
             object.promotionName = "";
             object.promotionDetail = "";
             if ($util.Long) {
@@ -10774,9 +11463,12 @@ $root.PromotionCreateRequest = (function() {
                 object.dueTime = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
             } else
                 object.dueTime = options.longs === String ? "0" : 0;
+            object.operation = options.enums === String ? "OP_ADD" : 0;
         }
         if (message.credential != null && message.hasOwnProperty("credential"))
             object.credential = message.credential;
+        if (message.promotionKey != null && message.hasOwnProperty("promotionKey"))
+            object.promotionKey = message.promotionKey;
         if (message.promotionName != null && message.hasOwnProperty("promotionName"))
             object.promotionName = message.promotionName;
         if (message.promotionDetail != null && message.hasOwnProperty("promotionDetail"))
@@ -10786,56 +11478,62 @@ $root.PromotionCreateRequest = (function() {
                 object.dueTime = options.longs === String ? String(message.dueTime) : message.dueTime;
             else
                 object.dueTime = options.longs === String ? $util.Long.prototype.toString.call(message.dueTime) : options.longs === Number ? new $util.LongBits(message.dueTime.low >>> 0, message.dueTime.high >>> 0).toNumber(true) : message.dueTime;
+        if (message.operation != null && message.hasOwnProperty("operation"))
+            object.operation = options.enums === String ? $root.ModifyOperation[message.operation] === undefined ? message.operation : $root.ModifyOperation[message.operation] : message.operation;
         return object;
     };
 
     /**
-     * Converts this PromotionCreateRequest to JSON.
+     * Converts this PromotionModifyRequest to JSON.
      * @function toJSON
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @instance
      * @returns {Object.<string,*>} JSON object
      */
-    PromotionCreateRequest.prototype.toJSON = function toJSON() {
+    PromotionModifyRequest.prototype.toJSON = function toJSON() {
         return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
     };
 
     /**
-     * Gets the default type url for PromotionCreateRequest
+     * Gets the default type url for PromotionModifyRequest
      * @function getTypeUrl
-     * @memberof PromotionCreateRequest
+     * @memberof PromotionModifyRequest
      * @static
      * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
      * @returns {string} The default type url
      */
-    PromotionCreateRequest.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+    PromotionModifyRequest.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
         if (typeUrlPrefix === undefined) {
             typeUrlPrefix = "type.googleapis.com";
         }
-        return typeUrlPrefix + "/PromotionCreateRequest";
+        return typeUrlPrefix + "/PromotionModifyRequest";
     };
 
-    return PromotionCreateRequest;
+    return PromotionModifyRequest;
 })();
 
-$root.PromotionCreateResponse = (function() {
+$root.PromotionSpecInfo = (function() {
 
     /**
-     * Properties of a PromotionCreateResponse.
-     * @exports IPromotionCreateResponse
-     * @interface IPromotionCreateResponse
-     * @property {string|null} [promotionKey] PromotionCreateResponse promotionKey
+     * Properties of a PromotionSpecInfo.
+     * @exports IPromotionSpecInfo
+     * @interface IPromotionSpecInfo
+     * @property {string|null} [specKey] PromotionSpecInfo specKey
+     * @property {string|null} [specName] PromotionSpecInfo specName
+     * @property {string|null} [commodityName] PromotionSpecInfo commodityName
+     * @property {IDecimal|null} [basePrice] PromotionSpecInfo basePrice
+     * @property {IDecimal|null} [discount] PromotionSpecInfo discount
      */
 
     /**
-     * Constructs a new PromotionCreateResponse.
-     * @exports PromotionCreateResponse
-     * @classdesc Represents a PromotionCreateResponse.
-     * @implements IPromotionCreateResponse
+     * Constructs a new PromotionSpecInfo.
+     * @exports PromotionSpecInfo
+     * @classdesc Represents a PromotionSpecInfo.
+     * @implements IPromotionSpecInfo
      * @constructor
-     * @param {IPromotionCreateResponse=} [properties] Properties to set
+     * @param {IPromotionSpecInfo=} [properties] Properties to set
      */
-    function PromotionCreateResponse(properties) {
+    function PromotionSpecInfo(properties) {
         if (properties)
             for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                 if (properties[keys[i]] != null)
@@ -10843,77 +11541,133 @@ $root.PromotionCreateResponse = (function() {
     }
 
     /**
-     * PromotionCreateResponse promotionKey.
-     * @member {string} promotionKey
-     * @memberof PromotionCreateResponse
+     * PromotionSpecInfo specKey.
+     * @member {string} specKey
+     * @memberof PromotionSpecInfo
      * @instance
      */
-    PromotionCreateResponse.prototype.promotionKey = "";
+    PromotionSpecInfo.prototype.specKey = "";
 
     /**
-     * Creates a new PromotionCreateResponse instance using the specified properties.
-     * @function create
-     * @memberof PromotionCreateResponse
-     * @static
-     * @param {IPromotionCreateResponse=} [properties] Properties to set
-     * @returns {PromotionCreateResponse} PromotionCreateResponse instance
+     * PromotionSpecInfo specName.
+     * @member {string} specName
+     * @memberof PromotionSpecInfo
+     * @instance
      */
-    PromotionCreateResponse.create = function create(properties) {
-        return new PromotionCreateResponse(properties);
+    PromotionSpecInfo.prototype.specName = "";
+
+    /**
+     * PromotionSpecInfo commodityName.
+     * @member {string} commodityName
+     * @memberof PromotionSpecInfo
+     * @instance
+     */
+    PromotionSpecInfo.prototype.commodityName = "";
+
+    /**
+     * PromotionSpecInfo basePrice.
+     * @member {IDecimal|null|undefined} basePrice
+     * @memberof PromotionSpecInfo
+     * @instance
+     */
+    PromotionSpecInfo.prototype.basePrice = null;
+
+    /**
+     * PromotionSpecInfo discount.
+     * @member {IDecimal|null|undefined} discount
+     * @memberof PromotionSpecInfo
+     * @instance
+     */
+    PromotionSpecInfo.prototype.discount = null;
+
+    /**
+     * Creates a new PromotionSpecInfo instance using the specified properties.
+     * @function create
+     * @memberof PromotionSpecInfo
+     * @static
+     * @param {IPromotionSpecInfo=} [properties] Properties to set
+     * @returns {PromotionSpecInfo} PromotionSpecInfo instance
+     */
+    PromotionSpecInfo.create = function create(properties) {
+        return new PromotionSpecInfo(properties);
     };
 
     /**
-     * Encodes the specified PromotionCreateResponse message. Does not implicitly {@link PromotionCreateResponse.verify|verify} messages.
+     * Encodes the specified PromotionSpecInfo message. Does not implicitly {@link PromotionSpecInfo.verify|verify} messages.
      * @function encode
-     * @memberof PromotionCreateResponse
+     * @memberof PromotionSpecInfo
      * @static
-     * @param {IPromotionCreateResponse} message PromotionCreateResponse message or plain object to encode
+     * @param {IPromotionSpecInfo} message PromotionSpecInfo message or plain object to encode
      * @param {$protobuf.Writer} [writer] Writer to encode to
      * @returns {$protobuf.Writer} Writer
      */
-    PromotionCreateResponse.encode = function encode(message, writer) {
+    PromotionSpecInfo.encode = function encode(message, writer) {
         if (!writer)
             writer = $Writer.create();
-        if (message.promotionKey != null && Object.hasOwnProperty.call(message, "promotionKey"))
-            writer.uint32(/* id 1, wireType 2 =*/10).string(message.promotionKey);
+        if (message.specKey != null && Object.hasOwnProperty.call(message, "specKey"))
+            writer.uint32(/* id 1, wireType 2 =*/10).string(message.specKey);
+        if (message.specName != null && Object.hasOwnProperty.call(message, "specName"))
+            writer.uint32(/* id 2, wireType 2 =*/18).string(message.specName);
+        if (message.commodityName != null && Object.hasOwnProperty.call(message, "commodityName"))
+            writer.uint32(/* id 3, wireType 2 =*/26).string(message.commodityName);
+        if (message.basePrice != null && Object.hasOwnProperty.call(message, "basePrice"))
+            $root.Decimal.encode(message.basePrice, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+        if (message.discount != null && Object.hasOwnProperty.call(message, "discount"))
+            $root.Decimal.encode(message.discount, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
         return writer;
     };
 
     /**
-     * Encodes the specified PromotionCreateResponse message, length delimited. Does not implicitly {@link PromotionCreateResponse.verify|verify} messages.
+     * Encodes the specified PromotionSpecInfo message, length delimited. Does not implicitly {@link PromotionSpecInfo.verify|verify} messages.
      * @function encodeDelimited
-     * @memberof PromotionCreateResponse
+     * @memberof PromotionSpecInfo
      * @static
-     * @param {IPromotionCreateResponse} message PromotionCreateResponse message or plain object to encode
+     * @param {IPromotionSpecInfo} message PromotionSpecInfo message or plain object to encode
      * @param {$protobuf.Writer} [writer] Writer to encode to
      * @returns {$protobuf.Writer} Writer
      */
-    PromotionCreateResponse.encodeDelimited = function encodeDelimited(message, writer) {
+    PromotionSpecInfo.encodeDelimited = function encodeDelimited(message, writer) {
         return this.encode(message, writer).ldelim();
     };
 
     /**
-     * Decodes a PromotionCreateResponse message from the specified reader or buffer.
+     * Decodes a PromotionSpecInfo message from the specified reader or buffer.
      * @function decode
-     * @memberof PromotionCreateResponse
+     * @memberof PromotionSpecInfo
      * @static
      * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
      * @param {number} [length] Message length if known beforehand
-     * @returns {PromotionCreateResponse} PromotionCreateResponse
+     * @returns {PromotionSpecInfo} PromotionSpecInfo
      * @throws {Error} If the payload is not a reader or valid buffer
      * @throws {$protobuf.util.ProtocolError} If required fields are missing
      */
-    PromotionCreateResponse.decode = function decode(reader, length, error) {
+    PromotionSpecInfo.decode = function decode(reader, length, error) {
         if (!(reader instanceof $Reader))
             reader = $Reader.create(reader);
-        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.PromotionCreateResponse();
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.PromotionSpecInfo();
         while (reader.pos < end) {
             var tag = reader.uint32();
             if (tag === error)
                 break;
             switch (tag >>> 3) {
             case 1: {
-                    message.promotionKey = reader.string();
+                    message.specKey = reader.string();
+                    break;
+                }
+            case 2: {
+                    message.specName = reader.string();
+                    break;
+                }
+            case 3: {
+                    message.commodityName = reader.string();
+                    break;
+                }
+            case 4: {
+                    message.basePrice = $root.Decimal.decode(reader, reader.uint32());
+                    break;
+                }
+            case 5: {
+                    message.discount = $root.Decimal.decode(reader, reader.uint32());
                     break;
                 }
             default:
@@ -10925,102 +11679,395 @@ $root.PromotionCreateResponse = (function() {
     };
 
     /**
-     * Decodes a PromotionCreateResponse message from the specified reader or buffer, length delimited.
+     * Decodes a PromotionSpecInfo message from the specified reader or buffer, length delimited.
      * @function decodeDelimited
-     * @memberof PromotionCreateResponse
+     * @memberof PromotionSpecInfo
      * @static
      * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-     * @returns {PromotionCreateResponse} PromotionCreateResponse
+     * @returns {PromotionSpecInfo} PromotionSpecInfo
      * @throws {Error} If the payload is not a reader or valid buffer
      * @throws {$protobuf.util.ProtocolError} If required fields are missing
      */
-    PromotionCreateResponse.decodeDelimited = function decodeDelimited(reader) {
+    PromotionSpecInfo.decodeDelimited = function decodeDelimited(reader) {
         if (!(reader instanceof $Reader))
             reader = new $Reader(reader);
         return this.decode(reader, reader.uint32());
     };
 
     /**
-     * Verifies a PromotionCreateResponse message.
+     * Verifies a PromotionSpecInfo message.
      * @function verify
-     * @memberof PromotionCreateResponse
+     * @memberof PromotionSpecInfo
      * @static
      * @param {Object.<string,*>} message Plain object to verify
      * @returns {string|null} `null` if valid, otherwise the reason why it is not
      */
-    PromotionCreateResponse.verify = function verify(message) {
+    PromotionSpecInfo.verify = function verify(message) {
         if (typeof message !== "object" || message === null)
             return "object expected";
-        if (message.promotionKey != null && message.hasOwnProperty("promotionKey"))
-            if (!$util.isString(message.promotionKey))
-                return "promotionKey: string expected";
+        if (message.specKey != null && message.hasOwnProperty("specKey"))
+            if (!$util.isString(message.specKey))
+                return "specKey: string expected";
+        if (message.specName != null && message.hasOwnProperty("specName"))
+            if (!$util.isString(message.specName))
+                return "specName: string expected";
+        if (message.commodityName != null && message.hasOwnProperty("commodityName"))
+            if (!$util.isString(message.commodityName))
+                return "commodityName: string expected";
+        if (message.basePrice != null && message.hasOwnProperty("basePrice")) {
+            var error = $root.Decimal.verify(message.basePrice);
+            if (error)
+                return "basePrice." + error;
+        }
+        if (message.discount != null && message.hasOwnProperty("discount")) {
+            var error = $root.Decimal.verify(message.discount);
+            if (error)
+                return "discount." + error;
+        }
         return null;
     };
 
     /**
-     * Creates a PromotionCreateResponse message from a plain object. Also converts values to their respective internal types.
+     * Creates a PromotionSpecInfo message from a plain object. Also converts values to their respective internal types.
      * @function fromObject
-     * @memberof PromotionCreateResponse
+     * @memberof PromotionSpecInfo
      * @static
      * @param {Object.<string,*>} object Plain object
-     * @returns {PromotionCreateResponse} PromotionCreateResponse
+     * @returns {PromotionSpecInfo} PromotionSpecInfo
      */
-    PromotionCreateResponse.fromObject = function fromObject(object) {
-        if (object instanceof $root.PromotionCreateResponse)
+    PromotionSpecInfo.fromObject = function fromObject(object) {
+        if (object instanceof $root.PromotionSpecInfo)
             return object;
-        var message = new $root.PromotionCreateResponse();
-        if (object.promotionKey != null)
-            message.promotionKey = String(object.promotionKey);
+        var message = new $root.PromotionSpecInfo();
+        if (object.specKey != null)
+            message.specKey = String(object.specKey);
+        if (object.specName != null)
+            message.specName = String(object.specName);
+        if (object.commodityName != null)
+            message.commodityName = String(object.commodityName);
+        if (object.basePrice != null) {
+            if (typeof object.basePrice !== "object")
+                throw TypeError(".PromotionSpecInfo.basePrice: object expected");
+            message.basePrice = $root.Decimal.fromObject(object.basePrice);
+        }
+        if (object.discount != null) {
+            if (typeof object.discount !== "object")
+                throw TypeError(".PromotionSpecInfo.discount: object expected");
+            message.discount = $root.Decimal.fromObject(object.discount);
+        }
         return message;
     };
 
     /**
-     * Creates a plain object from a PromotionCreateResponse message. Also converts values to other types if specified.
+     * Creates a plain object from a PromotionSpecInfo message. Also converts values to other types if specified.
      * @function toObject
-     * @memberof PromotionCreateResponse
+     * @memberof PromotionSpecInfo
      * @static
-     * @param {PromotionCreateResponse} message PromotionCreateResponse
+     * @param {PromotionSpecInfo} message PromotionSpecInfo
      * @param {$protobuf.IConversionOptions} [options] Conversion options
      * @returns {Object.<string,*>} Plain object
      */
-    PromotionCreateResponse.toObject = function toObject(message, options) {
+    PromotionSpecInfo.toObject = function toObject(message, options) {
         if (!options)
             options = {};
         var object = {};
-        if (options.defaults)
-            object.promotionKey = "";
-        if (message.promotionKey != null && message.hasOwnProperty("promotionKey"))
-            object.promotionKey = message.promotionKey;
+        if (options.defaults) {
+            object.specKey = "";
+            object.specName = "";
+            object.commodityName = "";
+            object.basePrice = null;
+            object.discount = null;
+        }
+        if (message.specKey != null && message.hasOwnProperty("specKey"))
+            object.specKey = message.specKey;
+        if (message.specName != null && message.hasOwnProperty("specName"))
+            object.specName = message.specName;
+        if (message.commodityName != null && message.hasOwnProperty("commodityName"))
+            object.commodityName = message.commodityName;
+        if (message.basePrice != null && message.hasOwnProperty("basePrice"))
+            object.basePrice = $root.Decimal.toObject(message.basePrice, options);
+        if (message.discount != null && message.hasOwnProperty("discount"))
+            object.discount = $root.Decimal.toObject(message.discount, options);
         return object;
     };
 
     /**
-     * Converts this PromotionCreateResponse to JSON.
+     * Converts this PromotionSpecInfo to JSON.
      * @function toJSON
-     * @memberof PromotionCreateResponse
+     * @memberof PromotionSpecInfo
      * @instance
      * @returns {Object.<string,*>} JSON object
      */
-    PromotionCreateResponse.prototype.toJSON = function toJSON() {
+    PromotionSpecInfo.prototype.toJSON = function toJSON() {
         return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
     };
 
     /**
-     * Gets the default type url for PromotionCreateResponse
+     * Gets the default type url for PromotionSpecInfo
      * @function getTypeUrl
-     * @memberof PromotionCreateResponse
+     * @memberof PromotionSpecInfo
      * @static
      * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
      * @returns {string} The default type url
      */
-    PromotionCreateResponse.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+    PromotionSpecInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
         if (typeUrlPrefix === undefined) {
             typeUrlPrefix = "type.googleapis.com";
         }
-        return typeUrlPrefix + "/PromotionCreateResponse";
+        return typeUrlPrefix + "/PromotionSpecInfo";
     };
 
-    return PromotionCreateResponse;
+    return PromotionSpecInfo;
+})();
+
+$root.PromotionSpecResponse = (function() {
+
+    /**
+     * Properties of a PromotionSpecResponse.
+     * @exports IPromotionSpecResponse
+     * @interface IPromotionSpecResponse
+     * @property {boolean|null} [more] PromotionSpecResponse more
+     * @property {Array.<IPromotionSpecInfo>|null} [infos] PromotionSpecResponse infos
+     */
+
+    /**
+     * Constructs a new PromotionSpecResponse.
+     * @exports PromotionSpecResponse
+     * @classdesc Represents a PromotionSpecResponse.
+     * @implements IPromotionSpecResponse
+     * @constructor
+     * @param {IPromotionSpecResponse=} [properties] Properties to set
+     */
+    function PromotionSpecResponse(properties) {
+        this.infos = [];
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * PromotionSpecResponse more.
+     * @member {boolean} more
+     * @memberof PromotionSpecResponse
+     * @instance
+     */
+    PromotionSpecResponse.prototype.more = false;
+
+    /**
+     * PromotionSpecResponse infos.
+     * @member {Array.<IPromotionSpecInfo>} infos
+     * @memberof PromotionSpecResponse
+     * @instance
+     */
+    PromotionSpecResponse.prototype.infos = $util.emptyArray;
+
+    /**
+     * Creates a new PromotionSpecResponse instance using the specified properties.
+     * @function create
+     * @memberof PromotionSpecResponse
+     * @static
+     * @param {IPromotionSpecResponse=} [properties] Properties to set
+     * @returns {PromotionSpecResponse} PromotionSpecResponse instance
+     */
+    PromotionSpecResponse.create = function create(properties) {
+        return new PromotionSpecResponse(properties);
+    };
+
+    /**
+     * Encodes the specified PromotionSpecResponse message. Does not implicitly {@link PromotionSpecResponse.verify|verify} messages.
+     * @function encode
+     * @memberof PromotionSpecResponse
+     * @static
+     * @param {IPromotionSpecResponse} message PromotionSpecResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    PromotionSpecResponse.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.more != null && Object.hasOwnProperty.call(message, "more"))
+            writer.uint32(/* id 1, wireType 0 =*/8).bool(message.more);
+        if (message.infos != null && message.infos.length)
+            for (var i = 0; i < message.infos.length; ++i)
+                $root.PromotionSpecInfo.encode(message.infos[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+        return writer;
+    };
+
+    /**
+     * Encodes the specified PromotionSpecResponse message, length delimited. Does not implicitly {@link PromotionSpecResponse.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof PromotionSpecResponse
+     * @static
+     * @param {IPromotionSpecResponse} message PromotionSpecResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    PromotionSpecResponse.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes a PromotionSpecResponse message from the specified reader or buffer.
+     * @function decode
+     * @memberof PromotionSpecResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {PromotionSpecResponse} PromotionSpecResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    PromotionSpecResponse.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.PromotionSpecResponse();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.more = reader.bool();
+                    break;
+                }
+            case 2: {
+                    if (!(message.infos && message.infos.length))
+                        message.infos = [];
+                    message.infos.push($root.PromotionSpecInfo.decode(reader, reader.uint32()));
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes a PromotionSpecResponse message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof PromotionSpecResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {PromotionSpecResponse} PromotionSpecResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    PromotionSpecResponse.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies a PromotionSpecResponse message.
+     * @function verify
+     * @memberof PromotionSpecResponse
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    PromotionSpecResponse.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.more != null && message.hasOwnProperty("more"))
+            if (typeof message.more !== "boolean")
+                return "more: boolean expected";
+        if (message.infos != null && message.hasOwnProperty("infos")) {
+            if (!Array.isArray(message.infos))
+                return "infos: array expected";
+            for (var i = 0; i < message.infos.length; ++i) {
+                var error = $root.PromotionSpecInfo.verify(message.infos[i]);
+                if (error)
+                    return "infos." + error;
+            }
+        }
+        return null;
+    };
+
+    /**
+     * Creates a PromotionSpecResponse message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof PromotionSpecResponse
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {PromotionSpecResponse} PromotionSpecResponse
+     */
+    PromotionSpecResponse.fromObject = function fromObject(object) {
+        if (object instanceof $root.PromotionSpecResponse)
+            return object;
+        var message = new $root.PromotionSpecResponse();
+        if (object.more != null)
+            message.more = Boolean(object.more);
+        if (object.infos) {
+            if (!Array.isArray(object.infos))
+                throw TypeError(".PromotionSpecResponse.infos: array expected");
+            message.infos = [];
+            for (var i = 0; i < object.infos.length; ++i) {
+                if (typeof object.infos[i] !== "object")
+                    throw TypeError(".PromotionSpecResponse.infos: object expected");
+                message.infos[i] = $root.PromotionSpecInfo.fromObject(object.infos[i]);
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Creates a plain object from a PromotionSpecResponse message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof PromotionSpecResponse
+     * @static
+     * @param {PromotionSpecResponse} message PromotionSpecResponse
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    PromotionSpecResponse.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.arrays || options.defaults)
+            object.infos = [];
+        if (options.defaults)
+            object.more = false;
+        if (message.more != null && message.hasOwnProperty("more"))
+            object.more = message.more;
+        if (message.infos && message.infos.length) {
+            object.infos = [];
+            for (var j = 0; j < message.infos.length; ++j)
+                object.infos[j] = $root.PromotionSpecInfo.toObject(message.infos[j], options);
+        }
+        return object;
+    };
+
+    /**
+     * Converts this PromotionSpecResponse to JSON.
+     * @function toJSON
+     * @memberof PromotionSpecResponse
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    PromotionSpecResponse.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for PromotionSpecResponse
+     * @function getTypeUrl
+     * @memberof PromotionSpecResponse
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    PromotionSpecResponse.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/PromotionSpecResponse";
+    };
+
+    return PromotionSpecResponse;
 })();
 
 $root.ShoppingCartEntryInfo = (function() {

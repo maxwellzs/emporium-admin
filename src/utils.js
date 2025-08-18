@@ -351,6 +351,70 @@ export const RequestClient = (function() {
                 undefined,
                 toArrayBuffer(msg)
             )
+        },
+        /**
+         *
+         * @param offset
+         * @param amount
+         * @returns {Promise<PromotionBriefResponse>}
+         */
+        getPromotions(offset, amount) {
+            return this.fetchMessage(
+                `/promotions/records/offset/${offset}/amount/${amount}`,
+                "GET",
+                protoRoot.PromotionBriefResponse.decode,
+            )
+        },
+        modifyPromotion(request) {
+            const msg = protoRoot.PromotionModifyRequest.encode(request).finish()
+            return this.fetchMessage(
+                '/promotions/records',
+                "PATCH",
+                undefined,
+                toArrayBuffer(msg),
+            )
+        },
+        /**
+         *
+         * @param offset
+         * @param key
+         * @param amount
+         * @returns {Promise<PromotionSpecResponse>}
+         */
+        getPromotionSpecs(key, offset, amount) {
+            return this.fetchMessage(
+                `/promotions/${key}/specs/offset/${offset}/amount/${amount}`,
+                "GET",
+                protoRoot.PromotionSpecResponse.decode
+            )
+        },
+        /**
+         *
+         * @param keyword
+         * @param offset
+         * @param amount
+         * @returns {Promise<CommodityDetailRecordResponse>}
+         */
+        searchDetailRecords(keyword, offset, amount) {
+            return this.fetchMessage(
+                `/commodities/records/${encodeURIComponent(keyword)}/offset/${offset}/amount/${amount}`,
+                "GET",
+                protoRoot.CommodityDetailRecordResponse.decode,
+            )
+        },
+        /**
+         *
+         * @param request {Object}
+         * @returns {Promise<Response>}
+         */
+        modifyPromotionCommodities(request) {
+            const msg = protoRoot.CommodityPromotionModifyRequest.encode(request).finish()
+            return this.fetchMessage(
+                '/promotions/commodities',
+                "PATCH",
+                undefined,
+                toArrayBuffer(msg),
+            )
         }
     };
 

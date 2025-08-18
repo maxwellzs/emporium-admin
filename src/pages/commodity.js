@@ -8,12 +8,11 @@ export default {
     data() {
         return {
             keyword: '',
-            commodities: [],
             loading: false,
             loadOffset: 0,
             currentPage: 0,
             loadFinished: false,
-            pageItems: [], // the items seperated by page
+            pageItems: [[]], // the items seperated by page
             loadFunction: undefined, // load handler, bind to this
             stockThreshold: 10, // how much stock will reflect as low
             categories: [], // this store the category that commodity can join into
@@ -28,8 +27,8 @@ export default {
     },
     methods: {
         onEditItem(index) {
-            const key = this.commodities[index].key
-            const name = this.commodities[index].name
+            const key =  this.pageItems[this.currentPage][index].key
+            const name =  this.pageItems[this.currentPage][index].name
 
             // this.$router.push(`/editCommodity/${key}/${encodeURIComponent(name)}`)
             this.$refs.editor.toggle(key, name,
@@ -48,7 +47,6 @@ export default {
                 });
         },
         createCommodityOnClick() {
-            this.commodities = [];
             this.loading = false;
             this.loadOffset = 0;
             this.$router.push('/createCommodity');
@@ -59,10 +57,10 @@ export default {
                 if (!credential) {
                     window.location.href = '/index.html';
                 }
-                const commodityKey = this.commodities[index].key;
+                const commodityKey = this.pageItems[this.currentPage][index].key;
 
                 this.categoryChecked.fill(false)
-                const key = this.commodities[index].key
+                const key = this.pageItems[this.currentPage][index].key
                 const categories = await RequestClient.getCommodityCategory(key)
                 this.categories.forEach((c,i) => {
                     if(categories.categoryKeys.includes(c.key)) {
@@ -140,7 +138,7 @@ export default {
         },
         async onRemoveItem(index) {
             const credential = localStorage.getItem('credential');
-            const key = this.commodities[index].key;
+            const key =  this.pageItems[this.currentPage][index].key;
             if (!credential) {
                 window.location.href = '/index.html';
             }
@@ -153,7 +151,7 @@ export default {
                     status: 'success',
                     duration: 700,
                 })
-                this.commodities.splice(index, 1);
+                this.pageItems[this.currentPage].splice(index, 1);
             } catch (error) {
                 console.log(error)
                 if(error.reason === 'declined') {
@@ -171,26 +169,22 @@ export default {
             }
         },
         async onPageChange(delta) {
-            if(this.currentPage + delta < 0) return;
-            if(this.loadFinished) return;
-            this.currentPage += delta;
-            console.log(this.currentPage);
-            if(this.currentPage >= this.pageItems.length) {
-                this.pageItems.push([])
-                // if already finished, do not load
-                if(this.loadFinished) {
-                    this.commodities = []
-                    return;
+            if(delta > 0) {
+                if(this.loadFinished && this.currentPage === this.pageItems.length - 1) return
+                if(this.currentPage === this.pageItems.length - 1) {
+                    this.pageItems.push([])
+                    await this.loadFunction(this.currentPage + 1);
                 }
-                await this.loadFunction(this.currentPage);
+                this.currentPage += delta;
+            } else {
+                if(this.currentPage === 0) return
+                this.currentPage += delta;
             }
-            this.commodities = this.pageItems[this.currentPage];
         },
         resetLoading() {
             this.loadOffset = 0;
-            this.commodities = [];
             this.pageItems = [[]];
-            this.loadFinished = true;
+            this.loadFinished = false;
             this.currentPage = 0;
         },
         async onSearchItems() {
@@ -206,14 +200,12 @@ export default {
             }
             this.loadFunction = this.loadItems.bind(this, RequestClient.searchItem.bind(RequestClient, this.keyword));
             await this.loadFunction(0)
-            this.commodities = this.pageItems[0]
         },
         async onSearchMissingImage() {
             if(this.loading) return;
             this.resetLoading()
             this.loadFunction = this.loadItems.bind(this, RequestClient.searchMissingImage.bind(RequestClient));
             await this.loadFunction(0)
-            this.commodities = this.pageItems[0]
         },
         async onSearchMissingStock() {
             const threshold = Math.floor(this.stockThreshold)
@@ -229,7 +221,6 @@ export default {
             this.resetLoading()
             this.loadFunction = this.loadItems.bind(this, RequestClient.searchMissingStock.bind(RequestClient, threshold));
             await this.loadFunction(0)
-            this.commodities = this.pageItems[0]
         },
         async loadItems(fun,index) {
             this.loading = true;
@@ -239,33 +230,32 @@ export default {
                 duration: 700,
             })
             try {
-                // try to search items
-                const response =
-                    await fun(this.loadOffset, 20)
-                this.loading = false;
+                const itemsPerLoad = 20;
+                let itemLoaded = 0;
+                while(itemLoaded < 20) {
+                    // try to search items
+                    const response =
+                        await fun(this.loadOffset, itemsPerLoad)
+                    this.loading = false;
 
-                response.digests.forEach(
-                    /**
-                     * @param item {CommodityDigestInfo}
-                     */
-                    item => {
-                    this.pageItems[index].push({
-                        name: item.commodityName,
-                        key: item.commodityKey,
-                        brief: RequestClient.makeResourceURL(item.briefURI),
-                        detail: RequestClient.makeResourceURL(item.bannerURI)
-                    });
-                })
-                this.loadOffset += 20;
-                if(!response.more) {
-                    this.loadFinished = true;
-                }
-                if(response.more &&
-                this.pageItems[index].length < 20) {
-                    // try to fetch at least 20 items
-                    setTimeout(()=>{
-                        this.loadItems(fun, index);
-                    },0)
+                    response.digests.forEach(
+                        /**
+                         * @param item {CommodityDigestInfo}
+                         */
+                        item => {
+                            this.pageItems[index].push({
+                                name: item.commodityName,
+                                key: item.commodityKey,
+                                brief: RequestClient.makeResourceURL(item.briefURI),
+                                detail: RequestClient.makeResourceURL(item.bannerURI)
+                            });
+                        })
+                    this.loadOffset += itemsPerLoad;
+                    itemLoaded += response.digests.length;
+                    if(!response.more) {
+                        this.loadFinished = true;
+                        break;
+                    }
                 }
             } catch (e) {
                 console.error(e);

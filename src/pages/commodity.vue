@@ -39,7 +39,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr class="entry-wrapper" v-for="(entry, index) in commodities">
+            <tr class="entry-wrapper" v-for="(entry, index) in pageItems[currentPage]">
               <td>{{ entry.name }}</td>
               <td><img v-bind:src="entry.brief" alt=""/></td>
               <td><img v-bind:src="entry.detail" alt=""/></td>
