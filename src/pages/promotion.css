@@ -5,6 +5,6 @@
 
 .icon-image {
     width: 100px;
-    height: 100px;
+    aspect-ratio: 3/1;
 }
 

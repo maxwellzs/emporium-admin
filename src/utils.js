@@ -415,6 +415,94 @@ export const RequestClient = (function() {
                 undefined,
                 toArrayBuffer(msg),
             )
+        },
+        /**
+         *
+         * @param startTime
+         * @param endTime
+         * @returns {Promise<OrderRecordResponse>}
+         */
+        getOrders(startTime, endTime) {
+            return this.fetchMessage(
+                `/orders/start/${startTime}/end/${endTime}`,
+                "GET",
+                protoRoot.OrderRecordResponse.decode,
+            )
+        },
+        /**
+         *
+         * @param key
+         * @returns {Promise<OrderDetailRecordResponse>}
+         */
+        getOrderDetail(key) {
+            return this.fetchMessage(
+                `/orders/records/${key}/detail`,
+                "GET",
+                protoRoot.OrderDetailRecordResponse.decode,
+            )
+        },
+        /**
+         *
+         * @param detail
+         * @returns {Promise<UserCreateResponse>}
+         */
+        allocateUser(detail) {
+            const msg = protoRoot.UserCreateRequest.encode({
+                detail: detail
+            }).finish()
+            return this.fetchMessage(
+                `/users/records`,
+                "PUT",
+                protoRoot.UserCreateResponse.decode,
+                toArrayBuffer(msg)
+            )
+        },
+        /**
+         *
+         * @param keyword
+         * @param offset
+         * @param amount
+         * @returns {Promise<UserRecordResponse>}
+         */
+        searchUsers(keyword, offset, amount) {
+            return this.fetchMessage(
+                `/users/keyword/${keyword}/offset/${offset}/amount/${amount}`,
+                "GET",
+                protoRoot.UserRecordResponse.decode,
+            )
+        },
+        /**
+         *
+         * @param userID
+         * @returns {Promise<Response>}
+         */
+        removeUser(userID) {
+            return this.fetchMessage(
+                `/users/records/${userID}`,
+                "DELETE",
+                undefined
+            )
+        },
+        /**
+         *
+         * @param type {string} the type
+         * @param key {string} the key
+         * @param ext {string} the extension
+         * @param arr {ArrayBuffer} the resource data
+         * @returns {Promise<unknown>}
+         */
+        uploadResource(type, key, ext, arr) {
+            const msg = protoRoot.ResourceUploadRequest.encode({
+                extension: ext,
+                resourceKey: key,
+                resource: new Uint8Array(arr)
+            }).finish()
+            return this.fetchMessage(
+                `/resource/${type}`,
+                "PATCH",
+                undefined,
+                toArrayBuffer(msg),
+            )
         }
     };
 

@@ -30,7 +30,7 @@
             <td>
               <div class="btn-group">
                 <button class="btn btn-primary" @click="editCategory(index)">修改</button>
-                <button class="btn btn-success">修改图片</button>
+                <button class="btn btn-success" @click="toggleImageEditor(index)">修改图片</button>
                 <button class="btn btn-danger" @click="deleteCategory(index)">删除</button>
               </div>
             </td>
@@ -59,5 +59,6 @@
   </modal>
   <modal ref="options">
   </modal>
+  <image-editor ref="imageEditor"></image-editor>
 </template>
 <style scoped src="./category.css"></style>

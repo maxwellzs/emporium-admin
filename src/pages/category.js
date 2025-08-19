@@ -1,6 +1,7 @@
 import {RequestClient} from "../utils.js";
 import toast from "../components/toast.vue";
 import modal from "../components/modal.vue";
+import imageEditor from "../components/imageEditor.vue";
 
 export default {
     data() {
@@ -12,7 +13,7 @@ export default {
         }
     },
     components: {
-        toast, modal
+        toast, modal, imageEditor
     },
     methods: {
         showError(text) {
@@ -158,6 +159,13 @@ export default {
                 this.showError('接口错误')
             }
         },
+        async toggleImageEditor(index) {
+            const key = this.categories[index].key
+            const result = await this.$refs.imageEditor.toggle(this.showSuccess, this.showError, 1, 1, 'category', key)
+            if(result.state) {
+                this.categories[index].src = result.src
+            }
+        }
     },
     mounted() {
         this.loadAllCategories();

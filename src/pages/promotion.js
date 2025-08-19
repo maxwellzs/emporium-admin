@@ -3,6 +3,7 @@ import {RequestClient} from "../utils.js";
 import modal from "../components/modal.vue";
 import promotionCommodities from "../components/promotionCommodities.vue";
 import promotionEditors from "../components/promotionEditors.vue";
+import imageEditor from "../components/imageEditor.vue";
 
 
 export default {
@@ -14,7 +15,7 @@ export default {
         }
     },
     components: {
-        toast, modal, promotionCommodities, promotionEditors
+        toast, modal, promotionCommodities, promotionEditors, imageEditor
     },
     async mounted() {
         await this.loadPromotions()
@@ -175,6 +176,13 @@ export default {
             const name = this.promotions[index].name;
             const key = this.promotions[index].key;
             this.$refs.search.toggle(key, name, this.showSuccess, this.showError)
+        },
+        async toggleImageEditor(index) {
+            const key = this.promotions[index].key;
+            const result = await this.$refs.imageEditor.toggle(this.showSuccess, this.showError, 3, 1, 'promotion', key)
+            if(result.state) {
+                this.promotions[index].src = result.src
+            }
         }
     }
 }

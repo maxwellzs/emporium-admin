@@ -66,6 +66,25 @@ message UserAddressResponse {
   repeated UserAddress addresses = 1;
 };
 
+message UserRecord {
+  string userID = 1;
+  string nickname = 2;
+  string detail = 3;
+};
+
+message UserRecordResponse {
+  bool more = 1;
+  repeated UserRecord records = 2;
+};
+
+message UserCreateRequest {
+  string detail = 1;
+};
+
+message UserCreateResponse {
+  string userID = 1;
+};
+
 message UserNicknameResponse {
   string nickname = 1;
 };

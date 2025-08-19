@@ -160,3 +160,9 @@ message CommodityDetailRecordResponse {
   bool more = 1;
   repeated CommodityDetailRecord records = 2;
 };
+
+message ResourceUploadRequest {
+  string extension = 1;
+  string resourceKey = 2;
+  bytes resource = 3;
+};

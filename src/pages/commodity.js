@@ -3,6 +3,7 @@ import {RequestClient} from "../utils.js";
 import toast from "../components/toast.vue";
 import modal from "../components/modal.vue";
 import editCommodity from "../components/editCommodity.vue";
+import imageEditor from "../components/imageEditor.vue";
 
 export default {
     data() {
@@ -20,25 +21,25 @@ export default {
         }
     },
     components: {
-        toast, modal, editCommodity
+        toast, modal, editCommodity, imageEditor
     },
     mounted() {
         this.loadCategories();
     },
     methods: {
         onEditItem(index) {
-            const key =  this.pageItems[this.currentPage][index].key
-            const name =  this.pageItems[this.currentPage][index].name
+            const key = this.pageItems[this.currentPage][index].key
+            const name = this.pageItems[this.currentPage][index].name
 
             // this.$router.push(`/editCommodity/${key}/${encodeURIComponent(name)}`)
             this.$refs.editor.toggle(key, name,
-                (text)=>{
-                this.$refs.toast.showToast({
-                    text: text,
-                    status: 'success',
-                    duration: 1000
-                })
-                },(text)=>{
+                (text) => {
+                    this.$refs.toast.showToast({
+                        text: text,
+                        status: 'success',
+                        duration: 1000
+                    })
+                }, (text) => {
                     this.$refs.toast.showToast({
                         text: text,
                         status: 'error',
@@ -62,8 +63,8 @@ export default {
                 this.categoryChecked.fill(false)
                 const key = this.pageItems[this.currentPage][index].key
                 const categories = await RequestClient.getCommodityCategory(key)
-                this.categories.forEach((c,i) => {
-                    if(categories.categoryKeys.includes(c.key)) {
+                this.categories.forEach((c, i) => {
+                    if (categories.categoryKeys.includes(c.key)) {
                         this.categoryChecked[i] = true;
                     }
                 })
@@ -72,15 +73,15 @@ export default {
                 await this.$refs.categoryEditor.showModal('选择该商品的类别');
                 console.log(this.categoryChecked);
                 console.log(original);
-                original.forEach((item,index) => {
-                    if(item && !this.categoryChecked[index]){
+                original.forEach((item, index) => {
+                    if (item && !this.categoryChecked[index]) {
                         // add
                         modifications.push({
                             categoryKey: this.categories[index].key,
                             operation: RequestClient.protoRoot.ModifyOperation.OP_REMOVE
                         })
                     }
-                    if(!item && this.categoryChecked[index]){
+                    if (!item && this.categoryChecked[index]) {
                         // remove
                         modifications.push({
                             categoryKey: this.categories[index].key,
@@ -97,10 +98,10 @@ export default {
                     duration: 1000
                 })
             } catch (e) {
-                if(e.reason === 'declined') {
+                if (e.reason === 'declined') {
                     return;
                 }
-                if(e.status === 401) {
+                if (e.status === 401) {
                     window.location.href = '/index.html'
                 }
             }
@@ -125,7 +126,7 @@ export default {
                     })
 
                 console.log(response)
-                if(response.records.length === itemPerLoad) {
+                if (response.records.length === itemPerLoad) {
                     // load again
                     setTimeout(() => {
                         this.loadCategories()
@@ -138,7 +139,7 @@ export default {
         },
         async onRemoveItem(index) {
             const credential = localStorage.getItem('credential');
-            const key =  this.pageItems[this.currentPage][index].key;
+            const key = this.pageItems[this.currentPage][index].key;
             if (!credential) {
                 window.location.href = '/index.html';
             }
@@ -154,10 +155,10 @@ export default {
                 this.pageItems[this.currentPage].splice(index, 1);
             } catch (error) {
                 console.log(error)
-                if(error.reason === 'declined') {
+                if (error.reason === 'declined') {
                     return;
                 }
-                if(error.status === 401) {
+                if (error.status === 401) {
                     // login expired
                     window.location.href = '/index.html';
                 }
@@ -169,15 +170,15 @@ export default {
             }
         },
         async onPageChange(delta) {
-            if(delta > 0) {
-                if(this.loadFinished && this.currentPage === this.pageItems.length - 1) return
-                if(this.currentPage === this.pageItems.length - 1) {
+            if (delta > 0) {
+                if (this.loadFinished && this.currentPage === this.pageItems.length - 1) return
+                if (this.currentPage === this.pageItems.length - 1) {
                     this.pageItems.push([])
                     await this.loadFunction(this.currentPage + 1);
                 }
                 this.currentPage += delta;
             } else {
-                if(this.currentPage === 0) return
+                if (this.currentPage === 0) return
                 this.currentPage += delta;
             }
         },
@@ -188,9 +189,9 @@ export default {
             this.currentPage = 0;
         },
         async onSearchItems() {
-            if(this.loading) return;
+            if (this.loading) return;
             this.resetLoading()
-            if(this.keyword === '' || this.keyword.length > 100) {
+            if (this.keyword === '' || this.keyword.length > 100) {
                 this.$refs.toast.showToast({
                     title: '提示', text: '关键词不可为空或大于100词',
                     status: 'warning',
@@ -202,14 +203,14 @@ export default {
             await this.loadFunction(0)
         },
         async onSearchMissingImage() {
-            if(this.loading) return;
+            if (this.loading) return;
             this.resetLoading()
             this.loadFunction = this.loadItems.bind(this, RequestClient.searchMissingImage.bind(RequestClient));
             await this.loadFunction(0)
         },
         async onSearchMissingStock() {
             const threshold = Math.floor(this.stockThreshold)
-            if(threshold <= 0) {
+            if (threshold <= 0) {
                 this.$refs.toast.showToast({
                     title: '库存阈值必须为正',
                     duration: 1000,
@@ -217,12 +218,12 @@ export default {
                 })
                 return;
             }
-            if(this.loading) return;
+            if (this.loading) return;
             this.resetLoading()
             this.loadFunction = this.loadItems.bind(this, RequestClient.searchMissingStock.bind(RequestClient, threshold));
             await this.loadFunction(0)
         },
-        async loadItems(fun,index) {
+        async loadItems(fun, index) {
             this.loading = true;
             this.$refs.toast.showToast({
                 title: '提示', text: '检索中',
@@ -232,7 +233,7 @@ export default {
             try {
                 const itemsPerLoad = 20;
                 let itemLoaded = 0;
-                while(itemLoaded < 20) {
+                while (itemLoaded < 20) {
                     // try to search items
                     const response =
                         await fun(this.loadOffset, itemsPerLoad)
@@ -252,7 +253,7 @@ export default {
                         })
                     this.loadOffset += itemsPerLoad;
                     itemLoaded += response.digests.length;
-                    if(!response.more) {
+                    if (!response.more) {
                         this.loadFinished = true;
                         break;
                     }
@@ -266,6 +267,31 @@ export default {
                 })
             }
             this.loading = false;
+        },
+        showSuccess(text) {
+            this.$refs.toast.showToast({
+                text: text,
+                status: 'success',
+                duration: 1000
+            })
+        },
+        showError(text) {
+            this.$refs.toast.showToast({
+                text: text,
+                status: 'warning',
+                duration: 1000
+            })
+        },
+        async toggleImageEditor(index) {
+            const status = await this.$refs.imageEditor.toggle(this.showSuccess,
+                this.showError, 1, 1,
+                "commodity",
+                this.pageItems[this.currentPage][index].key);
+            if(status.state) {
+                // reload image if succeeded
+                this.pageItems[this.currentPage][index].detail = status.src;
+                this.pageItems[this.currentPage][index].brief = status.src;
+            }
         }
     }
 }

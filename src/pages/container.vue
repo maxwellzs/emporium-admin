@@ -2,7 +2,7 @@
   export default {
     data() {
       return {
-        activated: [true, false, false, false],
+        activated: [true, false, false, false, false],
         currentActivated: 0
       }
     },
@@ -33,11 +33,15 @@
       </li>
       <li @click="switchTab(2)"
           v-bind:class="`menu navbar-nav ${activated[2]?'active':''}`">
-        <router-link to="/commodity">财务统计</router-link>
+        <router-link to="/finance">财务统计</router-link>
       </li>
       <li @click="switchTab(3)"
           v-bind:class="`menu navbar-nav ${activated[3]?'active':''}`">
         <router-link to="/promotion">活动管理</router-link>
+      </li>
+      <li @click="switchTab(4)"
+          v-bind:class="`menu navbar-nav ${activated[4]?'active':''}`">
+        <router-link to="/user">用户管理</router-link>
       </li>
     </ul>
   </div>

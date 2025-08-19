@@ -46,7 +46,7 @@
               <td>
                 <div class="btn-group action-bar">
                   <button type="button" class="btn btn-danger" @click="onRemoveItem(index)">删除商品</button>
-                  <button type="button" class="btn btn-primary" @click="">修改图片</button>
+                  <button type="button" class="btn btn-primary" @click="toggleImageEditor(index)">修改图片</button>
                   <button type="button" class="btn btn-success" @click="onEditItem(index)">库存管理</button>
                   <button type="button" class="btn btn-success" @click="toggleCategoryEditor(index)">修改类别</button>
                 </div>
@@ -78,6 +78,9 @@
       </div>
     </div>
   </modal>
+  <image-editor ref="imageEditor">
+
+  </image-editor>
 </template>
 
 <style scoped src="./commodity.css"/>

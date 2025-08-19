@@ -7720,6 +7720,267 @@ $root.CommodityDetailRecordResponse = (function() {
     return CommodityDetailRecordResponse;
 })();
 
+$root.ResourceUploadRequest = (function() {
+
+    /**
+     * Properties of a ResourceUploadRequest.
+     * @exports IResourceUploadRequest
+     * @interface IResourceUploadRequest
+     * @property {string|null} [extension] ResourceUploadRequest extension
+     * @property {string|null} [resourceKey] ResourceUploadRequest resourceKey
+     * @property {Uint8Array|null} [resource] ResourceUploadRequest resource
+     */
+
+    /**
+     * Constructs a new ResourceUploadRequest.
+     * @exports ResourceUploadRequest
+     * @classdesc Represents a ResourceUploadRequest.
+     * @implements IResourceUploadRequest
+     * @constructor
+     * @param {IResourceUploadRequest=} [properties] Properties to set
+     */
+    function ResourceUploadRequest(properties) {
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * ResourceUploadRequest extension.
+     * @member {string} extension
+     * @memberof ResourceUploadRequest
+     * @instance
+     */
+    ResourceUploadRequest.prototype.extension = "";
+
+    /**
+     * ResourceUploadRequest resourceKey.
+     * @member {string} resourceKey
+     * @memberof ResourceUploadRequest
+     * @instance
+     */
+    ResourceUploadRequest.prototype.resourceKey = "";
+
+    /**
+     * ResourceUploadRequest resource.
+     * @member {Uint8Array} resource
+     * @memberof ResourceUploadRequest
+     * @instance
+     */
+    ResourceUploadRequest.prototype.resource = $util.newBuffer([]);
+
+    /**
+     * Creates a new ResourceUploadRequest instance using the specified properties.
+     * @function create
+     * @memberof ResourceUploadRequest
+     * @static
+     * @param {IResourceUploadRequest=} [properties] Properties to set
+     * @returns {ResourceUploadRequest} ResourceUploadRequest instance
+     */
+    ResourceUploadRequest.create = function create(properties) {
+        return new ResourceUploadRequest(properties);
+    };
+
+    /**
+     * Encodes the specified ResourceUploadRequest message. Does not implicitly {@link ResourceUploadRequest.verify|verify} messages.
+     * @function encode
+     * @memberof ResourceUploadRequest
+     * @static
+     * @param {IResourceUploadRequest} message ResourceUploadRequest message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    ResourceUploadRequest.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.extension != null && Object.hasOwnProperty.call(message, "extension"))
+            writer.uint32(/* id 1, wireType 2 =*/10).string(message.extension);
+        if (message.resourceKey != null && Object.hasOwnProperty.call(message, "resourceKey"))
+            writer.uint32(/* id 2, wireType 2 =*/18).string(message.resourceKey);
+        if (message.resource != null && Object.hasOwnProperty.call(message, "resource"))
+            writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.resource);
+        return writer;
+    };
+
+    /**
+     * Encodes the specified ResourceUploadRequest message, length delimited. Does not implicitly {@link ResourceUploadRequest.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof ResourceUploadRequest
+     * @static
+     * @param {IResourceUploadRequest} message ResourceUploadRequest message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    ResourceUploadRequest.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes a ResourceUploadRequest message from the specified reader or buffer.
+     * @function decode
+     * @memberof ResourceUploadRequest
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {ResourceUploadRequest} ResourceUploadRequest
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    ResourceUploadRequest.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.ResourceUploadRequest();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.extension = reader.string();
+                    break;
+                }
+            case 2: {
+                    message.resourceKey = reader.string();
+                    break;
+                }
+            case 3: {
+                    message.resource = reader.bytes();
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes a ResourceUploadRequest message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof ResourceUploadRequest
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {ResourceUploadRequest} ResourceUploadRequest
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    ResourceUploadRequest.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies a ResourceUploadRequest message.
+     * @function verify
+     * @memberof ResourceUploadRequest
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    ResourceUploadRequest.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.extension != null && message.hasOwnProperty("extension"))
+            if (!$util.isString(message.extension))
+                return "extension: string expected";
+        if (message.resourceKey != null && message.hasOwnProperty("resourceKey"))
+            if (!$util.isString(message.resourceKey))
+                return "resourceKey: string expected";
+        if (message.resource != null && message.hasOwnProperty("resource"))
+            if (!(message.resource && typeof message.resource.length === "number" || $util.isString(message.resource)))
+                return "resource: buffer expected";
+        return null;
+    };
+
+    /**
+     * Creates a ResourceUploadRequest message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof ResourceUploadRequest
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {ResourceUploadRequest} ResourceUploadRequest
+     */
+    ResourceUploadRequest.fromObject = function fromObject(object) {
+        if (object instanceof $root.ResourceUploadRequest)
+            return object;
+        var message = new $root.ResourceUploadRequest();
+        if (object.extension != null)
+            message.extension = String(object.extension);
+        if (object.resourceKey != null)
+            message.resourceKey = String(object.resourceKey);
+        if (object.resource != null)
+            if (typeof object.resource === "string")
+                $util.base64.decode(object.resource, message.resource = $util.newBuffer($util.base64.length(object.resource)), 0);
+            else if (object.resource.length >= 0)
+                message.resource = object.resource;
+        return message;
+    };
+
+    /**
+     * Creates a plain object from a ResourceUploadRequest message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof ResourceUploadRequest
+     * @static
+     * @param {ResourceUploadRequest} message ResourceUploadRequest
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    ResourceUploadRequest.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.defaults) {
+            object.extension = "";
+            object.resourceKey = "";
+            if (options.bytes === String)
+                object.resource = "";
+            else {
+                object.resource = [];
+                if (options.bytes !== Array)
+                    object.resource = $util.newBuffer(object.resource);
+            }
+        }
+        if (message.extension != null && message.hasOwnProperty("extension"))
+            object.extension = message.extension;
+        if (message.resourceKey != null && message.hasOwnProperty("resourceKey"))
+            object.resourceKey = message.resourceKey;
+        if (message.resource != null && message.hasOwnProperty("resource"))
+            object.resource = options.bytes === String ? $util.base64.encode(message.resource, 0, message.resource.length) : options.bytes === Array ? Array.prototype.slice.call(message.resource) : message.resource;
+        return object;
+    };
+
+    /**
+     * Converts this ResourceUploadRequest to JSON.
+     * @function toJSON
+     * @memberof ResourceUploadRequest
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    ResourceUploadRequest.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for ResourceUploadRequest
+     * @function getTypeUrl
+     * @memberof ResourceUploadRequest
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    ResourceUploadRequest.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/ResourceUploadRequest";
+    };
+
+    return ResourceUploadRequest;
+})();
+
 $root.ShoppingCartItemInfo = (function() {
 
     /**
@@ -9880,6 +10141,611 @@ $root.OrderInfoResponse = (function() {
     return OrderInfoResponse;
 })();
 
+$root.OrderRecord = (function() {
+
+    /**
+     * Properties of an OrderRecord.
+     * @exports IOrderRecord
+     * @interface IOrderRecord
+     * @property {string|null} [orderKey] OrderRecord orderKey
+     * @property {string|null} [address] OrderRecord address
+     * @property {number|Long|null} [orderDate] OrderRecord orderDate
+     * @property {OrderState|null} [state] OrderRecord state
+     * @property {IDecimal|null} [totalPrice] OrderRecord totalPrice
+     * @property {IDecimal|null} [totalBenefit] OrderRecord totalBenefit
+     */
+
+    /**
+     * Constructs a new OrderRecord.
+     * @exports OrderRecord
+     * @classdesc Represents an OrderRecord.
+     * @implements IOrderRecord
+     * @constructor
+     * @param {IOrderRecord=} [properties] Properties to set
+     */
+    function OrderRecord(properties) {
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * OrderRecord orderKey.
+     * @member {string} orderKey
+     * @memberof OrderRecord
+     * @instance
+     */
+    OrderRecord.prototype.orderKey = "";
+
+    /**
+     * OrderRecord address.
+     * @member {string} address
+     * @memberof OrderRecord
+     * @instance
+     */
+    OrderRecord.prototype.address = "";
+
+    /**
+     * OrderRecord orderDate.
+     * @member {number|Long} orderDate
+     * @memberof OrderRecord
+     * @instance
+     */
+    OrderRecord.prototype.orderDate = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
+
+    /**
+     * OrderRecord state.
+     * @member {OrderState} state
+     * @memberof OrderRecord
+     * @instance
+     */
+    OrderRecord.prototype.state = 0;
+
+    /**
+     * OrderRecord totalPrice.
+     * @member {IDecimal|null|undefined} totalPrice
+     * @memberof OrderRecord
+     * @instance
+     */
+    OrderRecord.prototype.totalPrice = null;
+
+    /**
+     * OrderRecord totalBenefit.
+     * @member {IDecimal|null|undefined} totalBenefit
+     * @memberof OrderRecord
+     * @instance
+     */
+    OrderRecord.prototype.totalBenefit = null;
+
+    /**
+     * Creates a new OrderRecord instance using the specified properties.
+     * @function create
+     * @memberof OrderRecord
+     * @static
+     * @param {IOrderRecord=} [properties] Properties to set
+     * @returns {OrderRecord} OrderRecord instance
+     */
+    OrderRecord.create = function create(properties) {
+        return new OrderRecord(properties);
+    };
+
+    /**
+     * Encodes the specified OrderRecord message. Does not implicitly {@link OrderRecord.verify|verify} messages.
+     * @function encode
+     * @memberof OrderRecord
+     * @static
+     * @param {IOrderRecord} message OrderRecord message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    OrderRecord.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.orderKey != null && Object.hasOwnProperty.call(message, "orderKey"))
+            writer.uint32(/* id 1, wireType 2 =*/10).string(message.orderKey);
+        if (message.address != null && Object.hasOwnProperty.call(message, "address"))
+            writer.uint32(/* id 2, wireType 2 =*/18).string(message.address);
+        if (message.orderDate != null && Object.hasOwnProperty.call(message, "orderDate"))
+            writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.orderDate);
+        if (message.state != null && Object.hasOwnProperty.call(message, "state"))
+            writer.uint32(/* id 4, wireType 0 =*/32).int32(message.state);
+        if (message.totalPrice != null && Object.hasOwnProperty.call(message, "totalPrice"))
+            $root.Decimal.encode(message.totalPrice, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+        if (message.totalBenefit != null && Object.hasOwnProperty.call(message, "totalBenefit"))
+            $root.Decimal.encode(message.totalBenefit, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+        return writer;
+    };
+
+    /**
+     * Encodes the specified OrderRecord message, length delimited. Does not implicitly {@link OrderRecord.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof OrderRecord
+     * @static
+     * @param {IOrderRecord} message OrderRecord message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    OrderRecord.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes an OrderRecord message from the specified reader or buffer.
+     * @function decode
+     * @memberof OrderRecord
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {OrderRecord} OrderRecord
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    OrderRecord.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.OrderRecord();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.orderKey = reader.string();
+                    break;
+                }
+            case 2: {
+                    message.address = reader.string();
+                    break;
+                }
+            case 3: {
+                    message.orderDate = reader.uint64();
+                    break;
+                }
+            case 4: {
+                    message.state = reader.int32();
+                    break;
+                }
+            case 5: {
+                    message.totalPrice = $root.Decimal.decode(reader, reader.uint32());
+                    break;
+                }
+            case 6: {
+                    message.totalBenefit = $root.Decimal.decode(reader, reader.uint32());
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes an OrderRecord message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof OrderRecord
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {OrderRecord} OrderRecord
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    OrderRecord.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies an OrderRecord message.
+     * @function verify
+     * @memberof OrderRecord
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    OrderRecord.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.orderKey != null && message.hasOwnProperty("orderKey"))
+            if (!$util.isString(message.orderKey))
+                return "orderKey: string expected";
+        if (message.address != null && message.hasOwnProperty("address"))
+            if (!$util.isString(message.address))
+                return "address: string expected";
+        if (message.orderDate != null && message.hasOwnProperty("orderDate"))
+            if (!$util.isInteger(message.orderDate) && !(message.orderDate && $util.isInteger(message.orderDate.low) && $util.isInteger(message.orderDate.high)))
+                return "orderDate: integer|Long expected";
+        if (message.state != null && message.hasOwnProperty("state"))
+            switch (message.state) {
+            default:
+                return "state: enum value expected";
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+                break;
+            }
+        if (message.totalPrice != null && message.hasOwnProperty("totalPrice")) {
+            var error = $root.Decimal.verify(message.totalPrice);
+            if (error)
+                return "totalPrice." + error;
+        }
+        if (message.totalBenefit != null && message.hasOwnProperty("totalBenefit")) {
+            var error = $root.Decimal.verify(message.totalBenefit);
+            if (error)
+                return "totalBenefit." + error;
+        }
+        return null;
+    };
+
+    /**
+     * Creates an OrderRecord message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof OrderRecord
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {OrderRecord} OrderRecord
+     */
+    OrderRecord.fromObject = function fromObject(object) {
+        if (object instanceof $root.OrderRecord)
+            return object;
+        var message = new $root.OrderRecord();
+        if (object.orderKey != null)
+            message.orderKey = String(object.orderKey);
+        if (object.address != null)
+            message.address = String(object.address);
+        if (object.orderDate != null)
+            if ($util.Long)
+                (message.orderDate = $util.Long.fromValue(object.orderDate)).unsigned = true;
+            else if (typeof object.orderDate === "string")
+                message.orderDate = parseInt(object.orderDate, 10);
+            else if (typeof object.orderDate === "number")
+                message.orderDate = object.orderDate;
+            else if (typeof object.orderDate === "object")
+                message.orderDate = new $util.LongBits(object.orderDate.low >>> 0, object.orderDate.high >>> 0).toNumber(true);
+        switch (object.state) {
+        default:
+            if (typeof object.state === "number") {
+                message.state = object.state;
+                break;
+            }
+            break;
+        case "PENDING":
+        case 0:
+            message.state = 0;
+            break;
+        case "COMPLETED":
+        case 1:
+            message.state = 1;
+            break;
+        case "RECEIVED":
+        case 2:
+            message.state = 2;
+            break;
+        case "CANCELLED":
+        case 3:
+            message.state = 3;
+            break;
+        case "ANY_STATE":
+        case 4:
+            message.state = 4;
+            break;
+        }
+        if (object.totalPrice != null) {
+            if (typeof object.totalPrice !== "object")
+                throw TypeError(".OrderRecord.totalPrice: object expected");
+            message.totalPrice = $root.Decimal.fromObject(object.totalPrice);
+        }
+        if (object.totalBenefit != null) {
+            if (typeof object.totalBenefit !== "object")
+                throw TypeError(".OrderRecord.totalBenefit: object expected");
+            message.totalBenefit = $root.Decimal.fromObject(object.totalBenefit);
+        }
+        return message;
+    };
+
+    /**
+     * Creates a plain object from an OrderRecord message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof OrderRecord
+     * @static
+     * @param {OrderRecord} message OrderRecord
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    OrderRecord.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.defaults) {
+            object.orderKey = "";
+            object.address = "";
+            if ($util.Long) {
+                var long = new $util.Long(0, 0, true);
+                object.orderDate = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+            } else
+                object.orderDate = options.longs === String ? "0" : 0;
+            object.state = options.enums === String ? "PENDING" : 0;
+            object.totalPrice = null;
+            object.totalBenefit = null;
+        }
+        if (message.orderKey != null && message.hasOwnProperty("orderKey"))
+            object.orderKey = message.orderKey;
+        if (message.address != null && message.hasOwnProperty("address"))
+            object.address = message.address;
+        if (message.orderDate != null && message.hasOwnProperty("orderDate"))
+            if (typeof message.orderDate === "number")
+                object.orderDate = options.longs === String ? String(message.orderDate) : message.orderDate;
+            else
+                object.orderDate = options.longs === String ? $util.Long.prototype.toString.call(message.orderDate) : options.longs === Number ? new $util.LongBits(message.orderDate.low >>> 0, message.orderDate.high >>> 0).toNumber(true) : message.orderDate;
+        if (message.state != null && message.hasOwnProperty("state"))
+            object.state = options.enums === String ? $root.OrderState[message.state] === undefined ? message.state : $root.OrderState[message.state] : message.state;
+        if (message.totalPrice != null && message.hasOwnProperty("totalPrice"))
+            object.totalPrice = $root.Decimal.toObject(message.totalPrice, options);
+        if (message.totalBenefit != null && message.hasOwnProperty("totalBenefit"))
+            object.totalBenefit = $root.Decimal.toObject(message.totalBenefit, options);
+        return object;
+    };
+
+    /**
+     * Converts this OrderRecord to JSON.
+     * @function toJSON
+     * @memberof OrderRecord
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    OrderRecord.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for OrderRecord
+     * @function getTypeUrl
+     * @memberof OrderRecord
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    OrderRecord.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/OrderRecord";
+    };
+
+    return OrderRecord;
+})();
+
+$root.OrderRecordResponse = (function() {
+
+    /**
+     * Properties of an OrderRecordResponse.
+     * @exports IOrderRecordResponse
+     * @interface IOrderRecordResponse
+     * @property {Array.<IOrderRecord>|null} [records] OrderRecordResponse records
+     */
+
+    /**
+     * Constructs a new OrderRecordResponse.
+     * @exports OrderRecordResponse
+     * @classdesc Represents an OrderRecordResponse.
+     * @implements IOrderRecordResponse
+     * @constructor
+     * @param {IOrderRecordResponse=} [properties] Properties to set
+     */
+    function OrderRecordResponse(properties) {
+        this.records = [];
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * OrderRecordResponse records.
+     * @member {Array.<IOrderRecord>} records
+     * @memberof OrderRecordResponse
+     * @instance
+     */
+    OrderRecordResponse.prototype.records = $util.emptyArray;
+
+    /**
+     * Creates a new OrderRecordResponse instance using the specified properties.
+     * @function create
+     * @memberof OrderRecordResponse
+     * @static
+     * @param {IOrderRecordResponse=} [properties] Properties to set
+     * @returns {OrderRecordResponse} OrderRecordResponse instance
+     */
+    OrderRecordResponse.create = function create(properties) {
+        return new OrderRecordResponse(properties);
+    };
+
+    /**
+     * Encodes the specified OrderRecordResponse message. Does not implicitly {@link OrderRecordResponse.verify|verify} messages.
+     * @function encode
+     * @memberof OrderRecordResponse
+     * @static
+     * @param {IOrderRecordResponse} message OrderRecordResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    OrderRecordResponse.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.records != null && message.records.length)
+            for (var i = 0; i < message.records.length; ++i)
+                $root.OrderRecord.encode(message.records[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+        return writer;
+    };
+
+    /**
+     * Encodes the specified OrderRecordResponse message, length delimited. Does not implicitly {@link OrderRecordResponse.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof OrderRecordResponse
+     * @static
+     * @param {IOrderRecordResponse} message OrderRecordResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    OrderRecordResponse.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes an OrderRecordResponse message from the specified reader or buffer.
+     * @function decode
+     * @memberof OrderRecordResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {OrderRecordResponse} OrderRecordResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    OrderRecordResponse.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.OrderRecordResponse();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    if (!(message.records && message.records.length))
+                        message.records = [];
+                    message.records.push($root.OrderRecord.decode(reader, reader.uint32()));
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes an OrderRecordResponse message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof OrderRecordResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {OrderRecordResponse} OrderRecordResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    OrderRecordResponse.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies an OrderRecordResponse message.
+     * @function verify
+     * @memberof OrderRecordResponse
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    OrderRecordResponse.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.records != null && message.hasOwnProperty("records")) {
+            if (!Array.isArray(message.records))
+                return "records: array expected";
+            for (var i = 0; i < message.records.length; ++i) {
+                var error = $root.OrderRecord.verify(message.records[i]);
+                if (error)
+                    return "records." + error;
+            }
+        }
+        return null;
+    };
+
+    /**
+     * Creates an OrderRecordResponse message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof OrderRecordResponse
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {OrderRecordResponse} OrderRecordResponse
+     */
+    OrderRecordResponse.fromObject = function fromObject(object) {
+        if (object instanceof $root.OrderRecordResponse)
+            return object;
+        var message = new $root.OrderRecordResponse();
+        if (object.records) {
+            if (!Array.isArray(object.records))
+                throw TypeError(".OrderRecordResponse.records: array expected");
+            message.records = [];
+            for (var i = 0; i < object.records.length; ++i) {
+                if (typeof object.records[i] !== "object")
+                    throw TypeError(".OrderRecordResponse.records: object expected");
+                message.records[i] = $root.OrderRecord.fromObject(object.records[i]);
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Creates a plain object from an OrderRecordResponse message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof OrderRecordResponse
+     * @static
+     * @param {OrderRecordResponse} message OrderRecordResponse
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    OrderRecordResponse.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.arrays || options.defaults)
+            object.records = [];
+        if (message.records && message.records.length) {
+            object.records = [];
+            for (var j = 0; j < message.records.length; ++j)
+                object.records[j] = $root.OrderRecord.toObject(message.records[j], options);
+        }
+        return object;
+    };
+
+    /**
+     * Converts this OrderRecordResponse to JSON.
+     * @function toJSON
+     * @memberof OrderRecordResponse
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    OrderRecordResponse.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for OrderRecordResponse
+     * @function getTypeUrl
+     * @memberof OrderRecordResponse
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    OrderRecordResponse.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/OrderRecordResponse";
+    };
+
+    return OrderRecordResponse;
+})();
+
 $root.OrderDetailInfo = (function() {
 
     /**
@@ -10384,6 +11250,588 @@ $root.OrderDetailResponse = (function() {
     };
 
     return OrderDetailResponse;
+})();
+
+$root.OrderDetailRecord = (function() {
+
+    /**
+     * Properties of an OrderDetailRecord.
+     * @exports IOrderDetailRecord
+     * @interface IOrderDetailRecord
+     * @property {string|null} [specName] OrderDetailRecord specName
+     * @property {string|null} [commodityName] OrderDetailRecord commodityName
+     * @property {number|null} [amount] OrderDetailRecord amount
+     * @property {IDecimal|null} [actualPrice] OrderDetailRecord actualPrice
+     * @property {IDecimal|null} [benefit] OrderDetailRecord benefit
+     */
+
+    /**
+     * Constructs a new OrderDetailRecord.
+     * @exports OrderDetailRecord
+     * @classdesc Represents an OrderDetailRecord.
+     * @implements IOrderDetailRecord
+     * @constructor
+     * @param {IOrderDetailRecord=} [properties] Properties to set
+     */
+    function OrderDetailRecord(properties) {
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * OrderDetailRecord specName.
+     * @member {string} specName
+     * @memberof OrderDetailRecord
+     * @instance
+     */
+    OrderDetailRecord.prototype.specName = "";
+
+    /**
+     * OrderDetailRecord commodityName.
+     * @member {string} commodityName
+     * @memberof OrderDetailRecord
+     * @instance
+     */
+    OrderDetailRecord.prototype.commodityName = "";
+
+    /**
+     * OrderDetailRecord amount.
+     * @member {number} amount
+     * @memberof OrderDetailRecord
+     * @instance
+     */
+    OrderDetailRecord.prototype.amount = 0;
+
+    /**
+     * OrderDetailRecord actualPrice.
+     * @member {IDecimal|null|undefined} actualPrice
+     * @memberof OrderDetailRecord
+     * @instance
+     */
+    OrderDetailRecord.prototype.actualPrice = null;
+
+    /**
+     * OrderDetailRecord benefit.
+     * @member {IDecimal|null|undefined} benefit
+     * @memberof OrderDetailRecord
+     * @instance
+     */
+    OrderDetailRecord.prototype.benefit = null;
+
+    /**
+     * Creates a new OrderDetailRecord instance using the specified properties.
+     * @function create
+     * @memberof OrderDetailRecord
+     * @static
+     * @param {IOrderDetailRecord=} [properties] Properties to set
+     * @returns {OrderDetailRecord} OrderDetailRecord instance
+     */
+    OrderDetailRecord.create = function create(properties) {
+        return new OrderDetailRecord(properties);
+    };
+
+    /**
+     * Encodes the specified OrderDetailRecord message. Does not implicitly {@link OrderDetailRecord.verify|verify} messages.
+     * @function encode
+     * @memberof OrderDetailRecord
+     * @static
+     * @param {IOrderDetailRecord} message OrderDetailRecord message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    OrderDetailRecord.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.specName != null && Object.hasOwnProperty.call(message, "specName"))
+            writer.uint32(/* id 1, wireType 2 =*/10).string(message.specName);
+        if (message.commodityName != null && Object.hasOwnProperty.call(message, "commodityName"))
+            writer.uint32(/* id 2, wireType 2 =*/18).string(message.commodityName);
+        if (message.amount != null && Object.hasOwnProperty.call(message, "amount"))
+            writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.amount);
+        if (message.actualPrice != null && Object.hasOwnProperty.call(message, "actualPrice"))
+            $root.Decimal.encode(message.actualPrice, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+        if (message.benefit != null && Object.hasOwnProperty.call(message, "benefit"))
+            $root.Decimal.encode(message.benefit, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+        return writer;
+    };
+
+    /**
+     * Encodes the specified OrderDetailRecord message, length delimited. Does not implicitly {@link OrderDetailRecord.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof OrderDetailRecord
+     * @static
+     * @param {IOrderDetailRecord} message OrderDetailRecord message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    OrderDetailRecord.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes an OrderDetailRecord message from the specified reader or buffer.
+     * @function decode
+     * @memberof OrderDetailRecord
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {OrderDetailRecord} OrderDetailRecord
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    OrderDetailRecord.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.OrderDetailRecord();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.specName = reader.string();
+                    break;
+                }
+            case 2: {
+                    message.commodityName = reader.string();
+                    break;
+                }
+            case 3: {
+                    message.amount = reader.uint32();
+                    break;
+                }
+            case 4: {
+                    message.actualPrice = $root.Decimal.decode(reader, reader.uint32());
+                    break;
+                }
+            case 5: {
+                    message.benefit = $root.Decimal.decode(reader, reader.uint32());
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes an OrderDetailRecord message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof OrderDetailRecord
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {OrderDetailRecord} OrderDetailRecord
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    OrderDetailRecord.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies an OrderDetailRecord message.
+     * @function verify
+     * @memberof OrderDetailRecord
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    OrderDetailRecord.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.specName != null && message.hasOwnProperty("specName"))
+            if (!$util.isString(message.specName))
+                return "specName: string expected";
+        if (message.commodityName != null && message.hasOwnProperty("commodityName"))
+            if (!$util.isString(message.commodityName))
+                return "commodityName: string expected";
+        if (message.amount != null && message.hasOwnProperty("amount"))
+            if (!$util.isInteger(message.amount))
+                return "amount: integer expected";
+        if (message.actualPrice != null && message.hasOwnProperty("actualPrice")) {
+            var error = $root.Decimal.verify(message.actualPrice);
+            if (error)
+                return "actualPrice." + error;
+        }
+        if (message.benefit != null && message.hasOwnProperty("benefit")) {
+            var error = $root.Decimal.verify(message.benefit);
+            if (error)
+                return "benefit." + error;
+        }
+        return null;
+    };
+
+    /**
+     * Creates an OrderDetailRecord message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof OrderDetailRecord
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {OrderDetailRecord} OrderDetailRecord
+     */
+    OrderDetailRecord.fromObject = function fromObject(object) {
+        if (object instanceof $root.OrderDetailRecord)
+            return object;
+        var message = new $root.OrderDetailRecord();
+        if (object.specName != null)
+            message.specName = String(object.specName);
+        if (object.commodityName != null)
+            message.commodityName = String(object.commodityName);
+        if (object.amount != null)
+            message.amount = object.amount >>> 0;
+        if (object.actualPrice != null) {
+            if (typeof object.actualPrice !== "object")
+                throw TypeError(".OrderDetailRecord.actualPrice: object expected");
+            message.actualPrice = $root.Decimal.fromObject(object.actualPrice);
+        }
+        if (object.benefit != null) {
+            if (typeof object.benefit !== "object")
+                throw TypeError(".OrderDetailRecord.benefit: object expected");
+            message.benefit = $root.Decimal.fromObject(object.benefit);
+        }
+        return message;
+    };
+
+    /**
+     * Creates a plain object from an OrderDetailRecord message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof OrderDetailRecord
+     * @static
+     * @param {OrderDetailRecord} message OrderDetailRecord
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    OrderDetailRecord.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.defaults) {
+            object.specName = "";
+            object.commodityName = "";
+            object.amount = 0;
+            object.actualPrice = null;
+            object.benefit = null;
+        }
+        if (message.specName != null && message.hasOwnProperty("specName"))
+            object.specName = message.specName;
+        if (message.commodityName != null && message.hasOwnProperty("commodityName"))
+            object.commodityName = message.commodityName;
+        if (message.amount != null && message.hasOwnProperty("amount"))
+            object.amount = message.amount;
+        if (message.actualPrice != null && message.hasOwnProperty("actualPrice"))
+            object.actualPrice = $root.Decimal.toObject(message.actualPrice, options);
+        if (message.benefit != null && message.hasOwnProperty("benefit"))
+            object.benefit = $root.Decimal.toObject(message.benefit, options);
+        return object;
+    };
+
+    /**
+     * Converts this OrderDetailRecord to JSON.
+     * @function toJSON
+     * @memberof OrderDetailRecord
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    OrderDetailRecord.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for OrderDetailRecord
+     * @function getTypeUrl
+     * @memberof OrderDetailRecord
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    OrderDetailRecord.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/OrderDetailRecord";
+    };
+
+    return OrderDetailRecord;
+})();
+
+$root.OrderDetailRecordResponse = (function() {
+
+    /**
+     * Properties of an OrderDetailRecordResponse.
+     * @exports IOrderDetailRecordResponse
+     * @interface IOrderDetailRecordResponse
+     * @property {string|null} [userDetail] OrderDetailRecordResponse userDetail
+     * @property {string|null} [nickName] OrderDetailRecordResponse nickName
+     * @property {Array.<IOrderDetailRecord>|null} [records] OrderDetailRecordResponse records
+     */
+
+    /**
+     * Constructs a new OrderDetailRecordResponse.
+     * @exports OrderDetailRecordResponse
+     * @classdesc Represents an OrderDetailRecordResponse.
+     * @implements IOrderDetailRecordResponse
+     * @constructor
+     * @param {IOrderDetailRecordResponse=} [properties] Properties to set
+     */
+    function OrderDetailRecordResponse(properties) {
+        this.records = [];
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * OrderDetailRecordResponse userDetail.
+     * @member {string} userDetail
+     * @memberof OrderDetailRecordResponse
+     * @instance
+     */
+    OrderDetailRecordResponse.prototype.userDetail = "";
+
+    /**
+     * OrderDetailRecordResponse nickName.
+     * @member {string} nickName
+     * @memberof OrderDetailRecordResponse
+     * @instance
+     */
+    OrderDetailRecordResponse.prototype.nickName = "";
+
+    /**
+     * OrderDetailRecordResponse records.
+     * @member {Array.<IOrderDetailRecord>} records
+     * @memberof OrderDetailRecordResponse
+     * @instance
+     */
+    OrderDetailRecordResponse.prototype.records = $util.emptyArray;
+
+    /**
+     * Creates a new OrderDetailRecordResponse instance using the specified properties.
+     * @function create
+     * @memberof OrderDetailRecordResponse
+     * @static
+     * @param {IOrderDetailRecordResponse=} [properties] Properties to set
+     * @returns {OrderDetailRecordResponse} OrderDetailRecordResponse instance
+     */
+    OrderDetailRecordResponse.create = function create(properties) {
+        return new OrderDetailRecordResponse(properties);
+    };
+
+    /**
+     * Encodes the specified OrderDetailRecordResponse message. Does not implicitly {@link OrderDetailRecordResponse.verify|verify} messages.
+     * @function encode
+     * @memberof OrderDetailRecordResponse
+     * @static
+     * @param {IOrderDetailRecordResponse} message OrderDetailRecordResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    OrderDetailRecordResponse.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.userDetail != null && Object.hasOwnProperty.call(message, "userDetail"))
+            writer.uint32(/* id 1, wireType 2 =*/10).string(message.userDetail);
+        if (message.nickName != null && Object.hasOwnProperty.call(message, "nickName"))
+            writer.uint32(/* id 2, wireType 2 =*/18).string(message.nickName);
+        if (message.records != null && message.records.length)
+            for (var i = 0; i < message.records.length; ++i)
+                $root.OrderDetailRecord.encode(message.records[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+        return writer;
+    };
+
+    /**
+     * Encodes the specified OrderDetailRecordResponse message, length delimited. Does not implicitly {@link OrderDetailRecordResponse.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof OrderDetailRecordResponse
+     * @static
+     * @param {IOrderDetailRecordResponse} message OrderDetailRecordResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    OrderDetailRecordResponse.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes an OrderDetailRecordResponse message from the specified reader or buffer.
+     * @function decode
+     * @memberof OrderDetailRecordResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {OrderDetailRecordResponse} OrderDetailRecordResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    OrderDetailRecordResponse.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.OrderDetailRecordResponse();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.userDetail = reader.string();
+                    break;
+                }
+            case 2: {
+                    message.nickName = reader.string();
+                    break;
+                }
+            case 3: {
+                    if (!(message.records && message.records.length))
+                        message.records = [];
+                    message.records.push($root.OrderDetailRecord.decode(reader, reader.uint32()));
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes an OrderDetailRecordResponse message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof OrderDetailRecordResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {OrderDetailRecordResponse} OrderDetailRecordResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    OrderDetailRecordResponse.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies an OrderDetailRecordResponse message.
+     * @function verify
+     * @memberof OrderDetailRecordResponse
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    OrderDetailRecordResponse.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.userDetail != null && message.hasOwnProperty("userDetail"))
+            if (!$util.isString(message.userDetail))
+                return "userDetail: string expected";
+        if (message.nickName != null && message.hasOwnProperty("nickName"))
+            if (!$util.isString(message.nickName))
+                return "nickName: string expected";
+        if (message.records != null && message.hasOwnProperty("records")) {
+            if (!Array.isArray(message.records))
+                return "records: array expected";
+            for (var i = 0; i < message.records.length; ++i) {
+                var error = $root.OrderDetailRecord.verify(message.records[i]);
+                if (error)
+                    return "records." + error;
+            }
+        }
+        return null;
+    };
+
+    /**
+     * Creates an OrderDetailRecordResponse message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof OrderDetailRecordResponse
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {OrderDetailRecordResponse} OrderDetailRecordResponse
+     */
+    OrderDetailRecordResponse.fromObject = function fromObject(object) {
+        if (object instanceof $root.OrderDetailRecordResponse)
+            return object;
+        var message = new $root.OrderDetailRecordResponse();
+        if (object.userDetail != null)
+            message.userDetail = String(object.userDetail);
+        if (object.nickName != null)
+            message.nickName = String(object.nickName);
+        if (object.records) {
+            if (!Array.isArray(object.records))
+                throw TypeError(".OrderDetailRecordResponse.records: array expected");
+            message.records = [];
+            for (var i = 0; i < object.records.length; ++i) {
+                if (typeof object.records[i] !== "object")
+                    throw TypeError(".OrderDetailRecordResponse.records: object expected");
+                message.records[i] = $root.OrderDetailRecord.fromObject(object.records[i]);
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Creates a plain object from an OrderDetailRecordResponse message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof OrderDetailRecordResponse
+     * @static
+     * @param {OrderDetailRecordResponse} message OrderDetailRecordResponse
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    OrderDetailRecordResponse.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.arrays || options.defaults)
+            object.records = [];
+        if (options.defaults) {
+            object.userDetail = "";
+            object.nickName = "";
+        }
+        if (message.userDetail != null && message.hasOwnProperty("userDetail"))
+            object.userDetail = message.userDetail;
+        if (message.nickName != null && message.hasOwnProperty("nickName"))
+            object.nickName = message.nickName;
+        if (message.records && message.records.length) {
+            object.records = [];
+            for (var j = 0; j < message.records.length; ++j)
+                object.records[j] = $root.OrderDetailRecord.toObject(message.records[j], options);
+        }
+        return object;
+    };
+
+    /**
+     * Converts this OrderDetailRecordResponse to JSON.
+     * @function toJSON
+     * @memberof OrderDetailRecordResponse
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    OrderDetailRecordResponse.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for OrderDetailRecordResponse
+     * @function getTypeUrl
+     * @memberof OrderDetailRecordResponse
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    OrderDetailRecordResponse.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/OrderDetailRecordResponse";
+    };
+
+    return OrderDetailRecordResponse;
 })();
 
 $root.PromotionItemsRequest = (function() {
@@ -15814,6 +17262,918 @@ $root.UserAddressResponse = (function() {
     };
 
     return UserAddressResponse;
+})();
+
+$root.UserRecord = (function() {
+
+    /**
+     * Properties of a UserRecord.
+     * @exports IUserRecord
+     * @interface IUserRecord
+     * @property {string|null} [userID] UserRecord userID
+     * @property {string|null} [nickname] UserRecord nickname
+     * @property {string|null} [detail] UserRecord detail
+     */
+
+    /**
+     * Constructs a new UserRecord.
+     * @exports UserRecord
+     * @classdesc Represents a UserRecord.
+     * @implements IUserRecord
+     * @constructor
+     * @param {IUserRecord=} [properties] Properties to set
+     */
+    function UserRecord(properties) {
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * UserRecord userID.
+     * @member {string} userID
+     * @memberof UserRecord
+     * @instance
+     */
+    UserRecord.prototype.userID = "";
+
+    /**
+     * UserRecord nickname.
+     * @member {string} nickname
+     * @memberof UserRecord
+     * @instance
+     */
+    UserRecord.prototype.nickname = "";
+
+    /**
+     * UserRecord detail.
+     * @member {string} detail
+     * @memberof UserRecord
+     * @instance
+     */
+    UserRecord.prototype.detail = "";
+
+    /**
+     * Creates a new UserRecord instance using the specified properties.
+     * @function create
+     * @memberof UserRecord
+     * @static
+     * @param {IUserRecord=} [properties] Properties to set
+     * @returns {UserRecord} UserRecord instance
+     */
+    UserRecord.create = function create(properties) {
+        return new UserRecord(properties);
+    };
+
+    /**
+     * Encodes the specified UserRecord message. Does not implicitly {@link UserRecord.verify|verify} messages.
+     * @function encode
+     * @memberof UserRecord
+     * @static
+     * @param {IUserRecord} message UserRecord message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    UserRecord.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.userID != null && Object.hasOwnProperty.call(message, "userID"))
+            writer.uint32(/* id 1, wireType 2 =*/10).string(message.userID);
+        if (message.nickname != null && Object.hasOwnProperty.call(message, "nickname"))
+            writer.uint32(/* id 2, wireType 2 =*/18).string(message.nickname);
+        if (message.detail != null && Object.hasOwnProperty.call(message, "detail"))
+            writer.uint32(/* id 3, wireType 2 =*/26).string(message.detail);
+        return writer;
+    };
+
+    /**
+     * Encodes the specified UserRecord message, length delimited. Does not implicitly {@link UserRecord.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof UserRecord
+     * @static
+     * @param {IUserRecord} message UserRecord message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    UserRecord.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes a UserRecord message from the specified reader or buffer.
+     * @function decode
+     * @memberof UserRecord
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {UserRecord} UserRecord
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    UserRecord.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.UserRecord();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.userID = reader.string();
+                    break;
+                }
+            case 2: {
+                    message.nickname = reader.string();
+                    break;
+                }
+            case 3: {
+                    message.detail = reader.string();
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes a UserRecord message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof UserRecord
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {UserRecord} UserRecord
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    UserRecord.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies a UserRecord message.
+     * @function verify
+     * @memberof UserRecord
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    UserRecord.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.userID != null && message.hasOwnProperty("userID"))
+            if (!$util.isString(message.userID))
+                return "userID: string expected";
+        if (message.nickname != null && message.hasOwnProperty("nickname"))
+            if (!$util.isString(message.nickname))
+                return "nickname: string expected";
+        if (message.detail != null && message.hasOwnProperty("detail"))
+            if (!$util.isString(message.detail))
+                return "detail: string expected";
+        return null;
+    };
+
+    /**
+     * Creates a UserRecord message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof UserRecord
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {UserRecord} UserRecord
+     */
+    UserRecord.fromObject = function fromObject(object) {
+        if (object instanceof $root.UserRecord)
+            return object;
+        var message = new $root.UserRecord();
+        if (object.userID != null)
+            message.userID = String(object.userID);
+        if (object.nickname != null)
+            message.nickname = String(object.nickname);
+        if (object.detail != null)
+            message.detail = String(object.detail);
+        return message;
+    };
+
+    /**
+     * Creates a plain object from a UserRecord message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof UserRecord
+     * @static
+     * @param {UserRecord} message UserRecord
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    UserRecord.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.defaults) {
+            object.userID = "";
+            object.nickname = "";
+            object.detail = "";
+        }
+        if (message.userID != null && message.hasOwnProperty("userID"))
+            object.userID = message.userID;
+        if (message.nickname != null && message.hasOwnProperty("nickname"))
+            object.nickname = message.nickname;
+        if (message.detail != null && message.hasOwnProperty("detail"))
+            object.detail = message.detail;
+        return object;
+    };
+
+    /**
+     * Converts this UserRecord to JSON.
+     * @function toJSON
+     * @memberof UserRecord
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    UserRecord.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for UserRecord
+     * @function getTypeUrl
+     * @memberof UserRecord
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    UserRecord.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/UserRecord";
+    };
+
+    return UserRecord;
+})();
+
+$root.UserRecordResponse = (function() {
+
+    /**
+     * Properties of a UserRecordResponse.
+     * @exports IUserRecordResponse
+     * @interface IUserRecordResponse
+     * @property {boolean|null} [more] UserRecordResponse more
+     * @property {Array.<IUserRecord>|null} [records] UserRecordResponse records
+     */
+
+    /**
+     * Constructs a new UserRecordResponse.
+     * @exports UserRecordResponse
+     * @classdesc Represents a UserRecordResponse.
+     * @implements IUserRecordResponse
+     * @constructor
+     * @param {IUserRecordResponse=} [properties] Properties to set
+     */
+    function UserRecordResponse(properties) {
+        this.records = [];
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * UserRecordResponse more.
+     * @member {boolean} more
+     * @memberof UserRecordResponse
+     * @instance
+     */
+    UserRecordResponse.prototype.more = false;
+
+    /**
+     * UserRecordResponse records.
+     * @member {Array.<IUserRecord>} records
+     * @memberof UserRecordResponse
+     * @instance
+     */
+    UserRecordResponse.prototype.records = $util.emptyArray;
+
+    /**
+     * Creates a new UserRecordResponse instance using the specified properties.
+     * @function create
+     * @memberof UserRecordResponse
+     * @static
+     * @param {IUserRecordResponse=} [properties] Properties to set
+     * @returns {UserRecordResponse} UserRecordResponse instance
+     */
+    UserRecordResponse.create = function create(properties) {
+        return new UserRecordResponse(properties);
+    };
+
+    /**
+     * Encodes the specified UserRecordResponse message. Does not implicitly {@link UserRecordResponse.verify|verify} messages.
+     * @function encode
+     * @memberof UserRecordResponse
+     * @static
+     * @param {IUserRecordResponse} message UserRecordResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    UserRecordResponse.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.more != null && Object.hasOwnProperty.call(message, "more"))
+            writer.uint32(/* id 1, wireType 0 =*/8).bool(message.more);
+        if (message.records != null && message.records.length)
+            for (var i = 0; i < message.records.length; ++i)
+                $root.UserRecord.encode(message.records[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+        return writer;
+    };
+
+    /**
+     * Encodes the specified UserRecordResponse message, length delimited. Does not implicitly {@link UserRecordResponse.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof UserRecordResponse
+     * @static
+     * @param {IUserRecordResponse} message UserRecordResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    UserRecordResponse.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes a UserRecordResponse message from the specified reader or buffer.
+     * @function decode
+     * @memberof UserRecordResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {UserRecordResponse} UserRecordResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    UserRecordResponse.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.UserRecordResponse();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.more = reader.bool();
+                    break;
+                }
+            case 2: {
+                    if (!(message.records && message.records.length))
+                        message.records = [];
+                    message.records.push($root.UserRecord.decode(reader, reader.uint32()));
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes a UserRecordResponse message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof UserRecordResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {UserRecordResponse} UserRecordResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    UserRecordResponse.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies a UserRecordResponse message.
+     * @function verify
+     * @memberof UserRecordResponse
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    UserRecordResponse.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.more != null && message.hasOwnProperty("more"))
+            if (typeof message.more !== "boolean")
+                return "more: boolean expected";
+        if (message.records != null && message.hasOwnProperty("records")) {
+            if (!Array.isArray(message.records))
+                return "records: array expected";
+            for (var i = 0; i < message.records.length; ++i) {
+                var error = $root.UserRecord.verify(message.records[i]);
+                if (error)
+                    return "records." + error;
+            }
+        }
+        return null;
+    };
+
+    /**
+     * Creates a UserRecordResponse message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof UserRecordResponse
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {UserRecordResponse} UserRecordResponse
+     */
+    UserRecordResponse.fromObject = function fromObject(object) {
+        if (object instanceof $root.UserRecordResponse)
+            return object;
+        var message = new $root.UserRecordResponse();
+        if (object.more != null)
+            message.more = Boolean(object.more);
+        if (object.records) {
+            if (!Array.isArray(object.records))
+                throw TypeError(".UserRecordResponse.records: array expected");
+            message.records = [];
+            for (var i = 0; i < object.records.length; ++i) {
+                if (typeof object.records[i] !== "object")
+                    throw TypeError(".UserRecordResponse.records: object expected");
+                message.records[i] = $root.UserRecord.fromObject(object.records[i]);
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Creates a plain object from a UserRecordResponse message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof UserRecordResponse
+     * @static
+     * @param {UserRecordResponse} message UserRecordResponse
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    UserRecordResponse.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.arrays || options.defaults)
+            object.records = [];
+        if (options.defaults)
+            object.more = false;
+        if (message.more != null && message.hasOwnProperty("more"))
+            object.more = message.more;
+        if (message.records && message.records.length) {
+            object.records = [];
+            for (var j = 0; j < message.records.length; ++j)
+                object.records[j] = $root.UserRecord.toObject(message.records[j], options);
+        }
+        return object;
+    };
+
+    /**
+     * Converts this UserRecordResponse to JSON.
+     * @function toJSON
+     * @memberof UserRecordResponse
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    UserRecordResponse.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for UserRecordResponse
+     * @function getTypeUrl
+     * @memberof UserRecordResponse
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    UserRecordResponse.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/UserRecordResponse";
+    };
+
+    return UserRecordResponse;
+})();
+
+$root.UserCreateRequest = (function() {
+
+    /**
+     * Properties of a UserCreateRequest.
+     * @exports IUserCreateRequest
+     * @interface IUserCreateRequest
+     * @property {string|null} [detail] UserCreateRequest detail
+     */
+
+    /**
+     * Constructs a new UserCreateRequest.
+     * @exports UserCreateRequest
+     * @classdesc Represents a UserCreateRequest.
+     * @implements IUserCreateRequest
+     * @constructor
+     * @param {IUserCreateRequest=} [properties] Properties to set
+     */
+    function UserCreateRequest(properties) {
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * UserCreateRequest detail.
+     * @member {string} detail
+     * @memberof UserCreateRequest
+     * @instance
+     */
+    UserCreateRequest.prototype.detail = "";
+
+    /**
+     * Creates a new UserCreateRequest instance using the specified properties.
+     * @function create
+     * @memberof UserCreateRequest
+     * @static
+     * @param {IUserCreateRequest=} [properties] Properties to set
+     * @returns {UserCreateRequest} UserCreateRequest instance
+     */
+    UserCreateRequest.create = function create(properties) {
+        return new UserCreateRequest(properties);
+    };
+
+    /**
+     * Encodes the specified UserCreateRequest message. Does not implicitly {@link UserCreateRequest.verify|verify} messages.
+     * @function encode
+     * @memberof UserCreateRequest
+     * @static
+     * @param {IUserCreateRequest} message UserCreateRequest message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    UserCreateRequest.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.detail != null && Object.hasOwnProperty.call(message, "detail"))
+            writer.uint32(/* id 1, wireType 2 =*/10).string(message.detail);
+        return writer;
+    };
+
+    /**
+     * Encodes the specified UserCreateRequest message, length delimited. Does not implicitly {@link UserCreateRequest.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof UserCreateRequest
+     * @static
+     * @param {IUserCreateRequest} message UserCreateRequest message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    UserCreateRequest.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes a UserCreateRequest message from the specified reader or buffer.
+     * @function decode
+     * @memberof UserCreateRequest
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {UserCreateRequest} UserCreateRequest
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    UserCreateRequest.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.UserCreateRequest();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.detail = reader.string();
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes a UserCreateRequest message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof UserCreateRequest
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {UserCreateRequest} UserCreateRequest
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    UserCreateRequest.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies a UserCreateRequest message.
+     * @function verify
+     * @memberof UserCreateRequest
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    UserCreateRequest.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.detail != null && message.hasOwnProperty("detail"))
+            if (!$util.isString(message.detail))
+                return "detail: string expected";
+        return null;
+    };
+
+    /**
+     * Creates a UserCreateRequest message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof UserCreateRequest
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {UserCreateRequest} UserCreateRequest
+     */
+    UserCreateRequest.fromObject = function fromObject(object) {
+        if (object instanceof $root.UserCreateRequest)
+            return object;
+        var message = new $root.UserCreateRequest();
+        if (object.detail != null)
+            message.detail = String(object.detail);
+        return message;
+    };
+
+    /**
+     * Creates a plain object from a UserCreateRequest message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof UserCreateRequest
+     * @static
+     * @param {UserCreateRequest} message UserCreateRequest
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    UserCreateRequest.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.defaults)
+            object.detail = "";
+        if (message.detail != null && message.hasOwnProperty("detail"))
+            object.detail = message.detail;
+        return object;
+    };
+
+    /**
+     * Converts this UserCreateRequest to JSON.
+     * @function toJSON
+     * @memberof UserCreateRequest
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    UserCreateRequest.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for UserCreateRequest
+     * @function getTypeUrl
+     * @memberof UserCreateRequest
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    UserCreateRequest.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/UserCreateRequest";
+    };
+
+    return UserCreateRequest;
+})();
+
+$root.UserCreateResponse = (function() {
+
+    /**
+     * Properties of a UserCreateResponse.
+     * @exports IUserCreateResponse
+     * @interface IUserCreateResponse
+     * @property {string|null} [userID] UserCreateResponse userID
+     */
+
+    /**
+     * Constructs a new UserCreateResponse.
+     * @exports UserCreateResponse
+     * @classdesc Represents a UserCreateResponse.
+     * @implements IUserCreateResponse
+     * @constructor
+     * @param {IUserCreateResponse=} [properties] Properties to set
+     */
+    function UserCreateResponse(properties) {
+        if (properties)
+            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                if (properties[keys[i]] != null)
+                    this[keys[i]] = properties[keys[i]];
+    }
+
+    /**
+     * UserCreateResponse userID.
+     * @member {string} userID
+     * @memberof UserCreateResponse
+     * @instance
+     */
+    UserCreateResponse.prototype.userID = "";
+
+    /**
+     * Creates a new UserCreateResponse instance using the specified properties.
+     * @function create
+     * @memberof UserCreateResponse
+     * @static
+     * @param {IUserCreateResponse=} [properties] Properties to set
+     * @returns {UserCreateResponse} UserCreateResponse instance
+     */
+    UserCreateResponse.create = function create(properties) {
+        return new UserCreateResponse(properties);
+    };
+
+    /**
+     * Encodes the specified UserCreateResponse message. Does not implicitly {@link UserCreateResponse.verify|verify} messages.
+     * @function encode
+     * @memberof UserCreateResponse
+     * @static
+     * @param {IUserCreateResponse} message UserCreateResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    UserCreateResponse.encode = function encode(message, writer) {
+        if (!writer)
+            writer = $Writer.create();
+        if (message.userID != null && Object.hasOwnProperty.call(message, "userID"))
+            writer.uint32(/* id 1, wireType 2 =*/10).string(message.userID);
+        return writer;
+    };
+
+    /**
+     * Encodes the specified UserCreateResponse message, length delimited. Does not implicitly {@link UserCreateResponse.verify|verify} messages.
+     * @function encodeDelimited
+     * @memberof UserCreateResponse
+     * @static
+     * @param {IUserCreateResponse} message UserCreateResponse message or plain object to encode
+     * @param {$protobuf.Writer} [writer] Writer to encode to
+     * @returns {$protobuf.Writer} Writer
+     */
+    UserCreateResponse.encodeDelimited = function encodeDelimited(message, writer) {
+        return this.encode(message, writer).ldelim();
+    };
+
+    /**
+     * Decodes a UserCreateResponse message from the specified reader or buffer.
+     * @function decode
+     * @memberof UserCreateResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @param {number} [length] Message length if known beforehand
+     * @returns {UserCreateResponse} UserCreateResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    UserCreateResponse.decode = function decode(reader, length, error) {
+        if (!(reader instanceof $Reader))
+            reader = $Reader.create(reader);
+        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.UserCreateResponse();
+        while (reader.pos < end) {
+            var tag = reader.uint32();
+            if (tag === error)
+                break;
+            switch (tag >>> 3) {
+            case 1: {
+                    message.userID = reader.string();
+                    break;
+                }
+            default:
+                reader.skipType(tag & 7);
+                break;
+            }
+        }
+        return message;
+    };
+
+    /**
+     * Decodes a UserCreateResponse message from the specified reader or buffer, length delimited.
+     * @function decodeDelimited
+     * @memberof UserCreateResponse
+     * @static
+     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+     * @returns {UserCreateResponse} UserCreateResponse
+     * @throws {Error} If the payload is not a reader or valid buffer
+     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+     */
+    UserCreateResponse.decodeDelimited = function decodeDelimited(reader) {
+        if (!(reader instanceof $Reader))
+            reader = new $Reader(reader);
+        return this.decode(reader, reader.uint32());
+    };
+
+    /**
+     * Verifies a UserCreateResponse message.
+     * @function verify
+     * @memberof UserCreateResponse
+     * @static
+     * @param {Object.<string,*>} message Plain object to verify
+     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+     */
+    UserCreateResponse.verify = function verify(message) {
+        if (typeof message !== "object" || message === null)
+            return "object expected";
+        if (message.userID != null && message.hasOwnProperty("userID"))
+            if (!$util.isString(message.userID))
+                return "userID: string expected";
+        return null;
+    };
+
+    /**
+     * Creates a UserCreateResponse message from a plain object. Also converts values to their respective internal types.
+     * @function fromObject
+     * @memberof UserCreateResponse
+     * @static
+     * @param {Object.<string,*>} object Plain object
+     * @returns {UserCreateResponse} UserCreateResponse
+     */
+    UserCreateResponse.fromObject = function fromObject(object) {
+        if (object instanceof $root.UserCreateResponse)
+            return object;
+        var message = new $root.UserCreateResponse();
+        if (object.userID != null)
+            message.userID = String(object.userID);
+        return message;
+    };
+
+    /**
+     * Creates a plain object from a UserCreateResponse message. Also converts values to other types if specified.
+     * @function toObject
+     * @memberof UserCreateResponse
+     * @static
+     * @param {UserCreateResponse} message UserCreateResponse
+     * @param {$protobuf.IConversionOptions} [options] Conversion options
+     * @returns {Object.<string,*>} Plain object
+     */
+    UserCreateResponse.toObject = function toObject(message, options) {
+        if (!options)
+            options = {};
+        var object = {};
+        if (options.defaults)
+            object.userID = "";
+        if (message.userID != null && message.hasOwnProperty("userID"))
+            object.userID = message.userID;
+        return object;
+    };
+
+    /**
+     * Converts this UserCreateResponse to JSON.
+     * @function toJSON
+     * @memberof UserCreateResponse
+     * @instance
+     * @returns {Object.<string,*>} JSON object
+     */
+    UserCreateResponse.prototype.toJSON = function toJSON() {
+        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+    };
+
+    /**
+     * Gets the default type url for UserCreateResponse
+     * @function getTypeUrl
+     * @memberof UserCreateResponse
+     * @static
+     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+     * @returns {string} The default type url
+     */
+    UserCreateResponse.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+        if (typeUrlPrefix === undefined) {
+            typeUrlPrefix = "type.googleapis.com";
+        }
+        return typeUrlPrefix + "/UserCreateResponse";
+    };
+
+    return UserCreateResponse;
 })();
 
 $root.UserNicknameResponse = (function() {

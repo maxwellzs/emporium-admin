@@ -26,7 +26,7 @@
                 <td>
                   <div class="button-wrapper btn-group">
                     <button type="button" class="btn btn-primary" @click="toggleEditor(index)">修改</button>
-                    <button type="button" class="btn btn-success">修改图片</button>
+                    <button type="button" class="btn btn-success" @click="toggleImageEditor(index)">修改图片</button>
                     <button type="button" class="btn btn-danger" @click="onDelete(index)">删除</button>
                     <button type="button" class="btn btn-info" @click="toggleList(index)">商品列表</button>
                     <button type="button" class="btn btn-info" @click="toggleEdit(index)">添加商品</button>
@@ -54,6 +54,7 @@
   </modal>
   <promotion-commodities ref="list"></promotion-commodities>
   <promotion-editors ref="search"></promotion-editors>
+  <image-editor ref="imageEditor"></image-editor>
 </template>
 <script src="./promotion.js"/>
 <style scoped src="./promotion.css"/>
